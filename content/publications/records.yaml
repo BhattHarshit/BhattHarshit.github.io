@@ -1,0 +1,93 @@
+# Groups share title, authors and venue. IDs connect papers to Research.
+# Optional: article, url, doi, arxiv, report, pdf, code, abstract, bibtex.
+preprints:
+- id: adaptive-hodlr
+  title: Adaptive Matrix-Free HODLR Approximation with Global Error Control
+  authors: Harshit Bhatt, Alen Alexanderian, Chao Chen
+  arxiv: https://arxiv.org/abs/2611.40382
+  code: https://github.com/SMART-Algebra/Adaptive-Matfree-HODLR
+  bibtex: |-
+    @article{bhatt2026adaptive,
+    title={Adaptive Matrix-Free HODLR Approximation with Global Error Control},
+    author={Bhatt, Harshit and Alexanderian, Alen and Chen, Chao},
+    journal={arXiv preprint arXiv:2611.40382},
+    year={2026}
+    }
+publications:
+- id: heat-transfer-uq
+  title: 'Uncertainty Quantification in Steady-State Heat Transfer: A Comprehensive Analysis of DRAM and MCMC Methods with
+    Applications to Thermal Systems'
+  url: https://doi.org/10.31181/sems31202539a
+  authors: Muhammad Abid, Tayyaba Akhtar, Harshit Bhatt
+  venue: Spectrum of Engineering and Management Sciences, 3(1), 63–75, 2025.
+  bibtex: |
+    @article{abid2025uncertainty,
+      author = {Abid, Muhammad and Akhtar, Tayyaba and Bhatt, Harshit},
+      title = {Uncertainty Quantification in Steady-State Heat Transfer: A Comprehensive Analysis of {DRAM} and {MCMC} Methods with Applications to Thermal Systems},
+      journal = {Spectrum of Engineering and Management Sciences},
+      year = {2025},
+      volume = {3},
+      number = {1},
+      pages = {63--75},
+      doi = {10.31181/sems31202539a}
+    }
+- id: population-balance
+  title: 'Population Balance Equations for Coupled Particle Growth and Nucleation Processes: Homotopy Analysis'
+  url: https://doi.org/10.1007/s13369-024-09953-z
+  authors: Muhammad Saqlain, Muhammad Abid, Harshit Bhatt, Poom Kumam
+  venue: Arabian Journal for Science and Engineering, 50(19), 15655–15671, 2025.
+  bibtex: |
+    @article{saqlain2025population,
+      author = {Saqlain, Muhammad and Abid, Muhammad and Bhatt, Harshit and Kumam, Poom},
+      title = {Population Balance Equations for Coupled Particle Growth and Nucleation Processes: Homotopy Analysis},
+      journal = {Arabian Journal for Science and Engineering},
+      year = {2025},
+      volume = {50},
+      number = {19},
+      pages = {15655--15671},
+      doi = {10.1007/s13369-024-09953-z}
+    }
+reports:
+- id: quantum-linear-systems
+  title: Quantum Linear System Solvers
+  authors: Harshit Bhatt, Riley Chen, Jon Forstater, Leia Greenberg, Xiaobo Liu, Reshma Sabnam, Bonan Sun, Divyesh Vaghasiya,
+    Liu Zhang
+  venue: Group project report, Gene Golub SIAM Summer School on Fault-Tolerant Algorithms in Quantum Computing, 2026.
+  report: https://duke.app.box.com/s/wb7y1uzphkz4oung7snxdp1v7vkgyfl0/file/2394704636889
+  bibtex: |-
+    @techreport{bhatt2026quantum,
+      title = {Quantum Linear System Solvers},
+      author = {Bhatt, Harshit and Chen, Riley and Forstater, Jon and Greenberg, Leia and Liu, Xiaobo and Sabnam, Reshma and Sun, Bonan and Vaghasiya, Divyesh and Zhang, Liu},
+      institution = {Gene Golub SIAM Summer School on Fault-Tolerant Algorithms in Quantum Computing},
+      type = {Group project report},
+      year = {2026},
+      url = {https://duke.app.box.com/s/wb7y1uzphkz4oung7snxdp1v7vkgyfl0/file/2394704636889}
+    }
+- id: matrix-sketching-gsmmc
+  title: Randomized Matrix Sketching and Least Squares Methods for Classification Problems
+  authors: Lander Besabe, Harshit Bhatt, Kendra Calman, Jessie Chen, Nipuni de Silva, Sucharitha Dodamgoda, Mahrokh Najaf,
+    Rebecca Rodrigues, Thabo Samakhoana
+  venue: Graduate Student Mathematical Modeling Camp (GSMMC) project report, Society for Industrial and Applied Mathematics
+    (SIAM), 2025.
+  report: https://www.siam.org/media/42tb0vd0/gsmmc2025_matrixskectching.pdf
+  bibtex: |-
+    @techreport{besabe2025matrixsketching,
+      title = {Randomized Matrix Sketching and Least Squares Methods for Classification Problems},
+      author = {Besabe, Lander and Bhatt, Harshit and Calman, Kendra and Chen, Jessie and de Silva, Nipuni and Dodamgoda, Sucharitha and Najaf, Mahrokh and Rodrigues, Rebecca and Samakhoana, Thabo},
+      institution = {Society for Industrial and Applied Mathematics (SIAM)},
+      type = {Graduate Student Mathematical Modeling Camp (GSMMC) project report},
+      year = {2025},
+      url = {https://www.siam.org/media/42tb0vd0/gsmmc2025_matrixskectching.pdf}
+    }
+- id: direction-of-arrival-mpi
+  title: Direction of Arrival Estimation based on AI/ML Methods
+  report: https://www.siam.org/media/ijcjv0wn/mpi_2025_raytheon_report.pdf
+  authors: SIAM Mathematical Problems in Industry Workshop; collaborative work with RTX Corporation
+  venue: Technical contribution, MPI Workshop 2025.
+
+software:
+- id: adaptive-matfree-hodlr
+  title: Adaptive-Matfree-HODLR
+  authors: Harshit Bhatt, Alen Alexanderian, Chao Chen
+  venue: MATLAB implementation of adaptive peeling, with examples and numerical reproducibility scripts.
+  code: https://github.com/SMART-Algebra/Adaptive-Matfree-HODLR

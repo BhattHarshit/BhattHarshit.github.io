@@ -1,0 +1,52 @@
+/* Monochrome icons inherit the link color. */
+.fas,
+.fab,
+.fa-solid {
+  display: inline-block;
+  vertical-align: -0.125em;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+.fa-lg {
+  font-size: 1.25em;
+}
+.fa-linkedin {
+  mask-image: url(../vendor/icons/linkedin.svg);
+  -webkit-mask-image: url(../vendor/icons/linkedin.svg);
+}
+.fa-orcid {
+  mask-image: url(../vendor/icons/orcid.svg);
+  -webkit-mask-image: url(../vendor/icons/orcid.svg);
+}
+.fa-graduation-cap {
+  mask-image: url(../vendor/icons/graduation-cap.svg);
+  -webkit-mask-image: url(../vendor/icons/graduation-cap.svg);
+}
+.fa-envelope {
+  mask-image: url(../vendor/icons/envelope.svg);
+  -webkit-mask-image: url(../vendor/icons/envelope.svg);
+}
+.fa-map-marker-alt {
+  mask-image: url(../vendor/icons/map-marker-alt.svg);
+  -webkit-mask-image: url(../vendor/icons/map-marker-alt.svg);
+}
+.fa-arrow-left {
+  mask-image: url(../vendor/icons/arrow-left.svg);
+  -webkit-mask-image: url(../vendor/icons/arrow-left.svg);
+}
+.fa-circle-info {
+  mask-image: url(../vendor/icons/circle-info.svg);
+  -webkit-mask-image: url(../vendor/icons/circle-info.svg);
+}
+
+.fa-display {
+  mask-image: url(../vendor/icons/display.svg);
+  -webkit-mask-image: url(../vendor/icons/display.svg);
+}

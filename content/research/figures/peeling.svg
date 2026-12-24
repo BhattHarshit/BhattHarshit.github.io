@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1725" height="837" viewBox="0 0 1150 558" role="img" aria-labelledby="peeling-title peeling-desc" font-family="Inter, Arial, sans-serif">
+  <title id="peeling-title">HODLR peeling</title>
+  <desc id="peeling-desc">The top row shows the residual before each step. At levels 1, 2 and 3, sample the 2, 4 and 8 blue off-diagonal blocks, respectively. Store their low-rank factors and subtract the corresponding approximations. Hatching marks blocks left to process. Recover the eight gray diagonal leaves last. The bottom row shows the accumulated approximation. Small residual errors are omitted.</desc>
+  <defs>
+    <pattern id="pending-pattern" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#f8fafc"/>
+      <path d="M-1 1L1 -1M-1 10L10 -1M8 10L10 8" fill="none" stroke="#b9c6d7" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <g id="row-labels">
+    <text x="194" y="156" fill="#192f4c" font-size="25" font-weight="600" text-anchor="end">Residual</text>
+    <text x="194" y="410" fill="#192f4c" font-size="25" font-weight="600" text-anchor="end">Approximation</text>
+  </g>
+  <g id="stage-1">
+    <text x="309" y="33" fill="#192f4c" font-size="26" font-weight="600" text-anchor="middle">Level 1</text>
+  <g id="residual-1" transform="translate(217 55)">
+    <rect width="184" height="184" fill="#ffffff"/>
+    <rect class="level-1" x="0" y="92" width="92" height="92" fill="#bacde9" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-1" x="92" y="0" width="92" height="92" fill="#bacde9" stroke="#fff" stroke-width="1.9"/>
+    <rect class="pending" x="0" y="0" width="92" height="92" fill="url(#pending-pattern)" stroke="#fff" stroke-width="1.9"/>
+    <rect class="pending" x="92" y="92" width="92" height="92" fill="url(#pending-pattern)" stroke="#fff" stroke-width="1.9"/>
+    <rect width="184" height="184" fill="none" stroke="#8da1b8" stroke-width="1.45"/>
+  </g>
+    <path d="M0 0H36 M27 -8L36 0L27 8" transform="translate(413 147)" fill="none" stroke="#667c94" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <g id="stored-1" transform="translate(217 309)">
+    <rect width="184" height="184" fill="#ffffff"/>
+    <rect class="level-1" x="0" y="92" width="92" height="92" fill="#bacde9" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-1" x="92" y="0" width="92" height="92" fill="#bacde9" stroke="#fff" stroke-width="1.9"/>
+    <rect width="184" height="184" fill="none" stroke="#8da1b8" stroke-width="1.45"/>
+  </g>
+    <path d="M0 0H36 M27 -8L36 0L27 8" transform="translate(413 401)" fill="none" stroke="#667c94" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M0 0H40 M31 -8L40 0L31 8" transform="translate(309 254) rotate(90)" fill="none" stroke="#667c94" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g id="stage-2">
+    <text x="553" y="33" fill="#192f4c" font-size="26" font-weight="600" text-anchor="middle">Level 2</text>
+  <g id="residual-2" transform="translate(461 55)">
+    <rect width="184" height="184" fill="#ffffff"/>
+    <rect class="level-2" x="0" y="46" width="46" height="46" fill="#92acd6" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-2" x="46" y="0" width="46" height="46" fill="#92acd6" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-2" x="92" y="138" width="46" height="46" fill="#92acd6" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-2" x="138" y="92" width="46" height="46" fill="#92acd6" stroke="#fff" stroke-width="1.9"/>
+    <rect class="pending" x="0" y="0" width="46" height="46" fill="url(#pending-pattern)" stroke="#fff" stroke-width="1.9"/>
+    <rect class="pending" x="46" y="46" width="46" height="46" fill="url(#pending-pattern)" stroke="#fff" stroke-width="1.9"/>
+    <rect class="pending" x="92" y="92" width="46" height="46" fill="url(#pending-pattern)" stroke="#fff" stroke-width="1.9"/>
+    <rect class="pending" x="138" y="138" width="46" height="46" fill="url(#pending-pattern)" stroke="#fff" stroke-width="1.9"/>
+    <rect width="184" height="184" fill="none" stroke="#8da1b8" stroke-width="1.45"/>
+  </g>
+    <path d="M0 0H36 M27 -8L36 0L27 8" transform="translate(657 147)" fill="none" stroke="#667c94" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <g id="stored-2" transform="translate(461 309)">
+    <rect width="184" height="184" fill="#ffffff"/>
+    <rect class="level-1" x="0" y="92" width="92" height="92" fill="#bacde9" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-1" x="92" y="0" width="92" height="92" fill="#bacde9" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-2" x="0" y="46" width="46" height="46" fill="#92acd6" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-2" x="46" y="0" width="46" height="46" fill="#92acd6" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-2" x="92" y="138" width="46" height="46" fill="#92acd6" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-2" x="138" y="92" width="46" height="46" fill="#92acd6" stroke="#fff" stroke-width="1.9"/>
+    <rect width="184" height="184" fill="none" stroke="#8da1b8" stroke-width="1.45"/>
+  </g>
+    <path d="M0 0H36 M27 -8L36 0L27 8" transform="translate(657 401)" fill="none" stroke="#667c94" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M0 0H40 M31 -8L40 0L31 8" transform="translate(553 254) rotate(90)" fill="none" stroke="#667c94" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g id="stage-3">
+    <text x="797" y="33" fill="#192f4c" font-size="26" font-weight="600" text-anchor="middle">Level 3</text>
+  <g id="residual-3" transform="translate(705 55)">
+    <rect width="184" height="184" fill="#ffffff"/>
+    <rect class="level-3" x="0" y="23" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="23" y="0" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="46" y="69" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="69" y="46" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="92" y="115" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="115" y="92" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="138" y="161" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="161" y="138" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="pending" x="0" y="0" width="23" height="23" fill="url(#pending-pattern)" stroke="#fff" stroke-width="1.9"/>
+    <rect class="pending" x="23" y="23" width="23" height="23" fill="url(#pending-pattern)" stroke="#fff" stroke-width="1.9"/>
+    <rect class="pending" x="46" y="46" width="23" height="23" fill="url(#pending-pattern)" stroke="#fff" stroke-width="1.9"/>
+    <rect class="pending" x="69" y="69" width="23" height="23" fill="url(#pending-pattern)" stroke="#fff" stroke-width="1.9"/>
+    <rect class="pending" x="92" y="92" width="23" height="23" fill="url(#pending-pattern)" stroke="#fff" stroke-width="1.9"/>
+    <rect class="pending" x="115" y="115" width="23" height="23" fill="url(#pending-pattern)" stroke="#fff" stroke-width="1.9"/>
+    <rect class="pending" x="138" y="138" width="23" height="23" fill="url(#pending-pattern)" stroke="#fff" stroke-width="1.9"/>
+    <rect class="pending" x="161" y="161" width="23" height="23" fill="url(#pending-pattern)" stroke="#fff" stroke-width="1.9"/>
+    <rect width="184" height="184" fill="none" stroke="#8da1b8" stroke-width="1.45"/>
+  </g>
+    <path d="M0 0H36 M27 -8L36 0L27 8" transform="translate(901 147)" fill="none" stroke="#667c94" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <g id="stored-3" transform="translate(705 309)">
+    <rect width="184" height="184" fill="#ffffff"/>
+    <rect class="level-1" x="0" y="92" width="92" height="92" fill="#bacde9" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-1" x="92" y="0" width="92" height="92" fill="#bacde9" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-2" x="0" y="46" width="46" height="46" fill="#92acd6" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-2" x="46" y="0" width="46" height="46" fill="#92acd6" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-2" x="92" y="138" width="46" height="46" fill="#92acd6" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-2" x="138" y="92" width="46" height="46" fill="#92acd6" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="0" y="23" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="23" y="0" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="46" y="69" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="69" y="46" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="92" y="115" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="115" y="92" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="138" y="161" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="161" y="138" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect width="184" height="184" fill="none" stroke="#8da1b8" stroke-width="1.45"/>
+  </g>
+    <path d="M0 0H36 M27 -8L36 0L27 8" transform="translate(901 401)" fill="none" stroke="#667c94" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M0 0H40 M31 -8L40 0L31 8" transform="translate(797 254) rotate(90)" fill="none" stroke="#667c94" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g id="stage-4">
+    <text x="1041" y="33" fill="#192f4c" font-size="26" font-weight="600" text-anchor="middle">Leaves</text>
+  <g id="residual-4" transform="translate(949 55)">
+    <rect width="184" height="184" fill="#ffffff"/>
+    <rect class="leaf" x="0" y="0" width="23" height="23" fill="#e5e7eb" stroke="#fff" stroke-width="1.9"/>
+    <rect class="leaf" x="23" y="23" width="23" height="23" fill="#e5e7eb" stroke="#fff" stroke-width="1.9"/>
+    <rect class="leaf" x="46" y="46" width="23" height="23" fill="#e5e7eb" stroke="#fff" stroke-width="1.9"/>
+    <rect class="leaf" x="69" y="69" width="23" height="23" fill="#e5e7eb" stroke="#fff" stroke-width="1.9"/>
+    <rect class="leaf" x="92" y="92" width="23" height="23" fill="#e5e7eb" stroke="#fff" stroke-width="1.9"/>
+    <rect class="leaf" x="115" y="115" width="23" height="23" fill="#e5e7eb" stroke="#fff" stroke-width="1.9"/>
+    <rect class="leaf" x="138" y="138" width="23" height="23" fill="#e5e7eb" stroke="#fff" stroke-width="1.9"/>
+    <rect class="leaf" x="161" y="161" width="23" height="23" fill="#e5e7eb" stroke="#fff" stroke-width="1.9"/>
+    <rect width="184" height="184" fill="none" stroke="#8da1b8" stroke-width="1.45"/>
+  </g>
+  <g id="stored-4" transform="translate(949 309)">
+    <rect width="184" height="184" fill="#ffffff"/>
+    <rect class="level-1" x="0" y="92" width="92" height="92" fill="#bacde9" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-1" x="92" y="0" width="92" height="92" fill="#bacde9" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-2" x="0" y="46" width="46" height="46" fill="#92acd6" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-2" x="46" y="0" width="46" height="46" fill="#92acd6" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-2" x="92" y="138" width="46" height="46" fill="#92acd6" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-2" x="138" y="92" width="46" height="46" fill="#92acd6" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="0" y="23" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="23" y="0" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="46" y="69" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="69" y="46" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="92" y="115" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="115" y="92" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="138" y="161" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="level-3" x="161" y="138" width="23" height="23" fill="#647eb4" stroke="#fff" stroke-width="1.9"/>
+    <rect class="leaf" x="0" y="0" width="23" height="23" fill="#e5e7eb" stroke="#fff" stroke-width="1.9"/>
+    <rect class="leaf" x="23" y="23" width="23" height="23" fill="#e5e7eb" stroke="#fff" stroke-width="1.9"/>
+    <rect class="leaf" x="46" y="46" width="23" height="23" fill="#e5e7eb" stroke="#fff" stroke-width="1.9"/>
+    <rect class="leaf" x="69" y="69" width="23" height="23" fill="#e5e7eb" stroke="#fff" stroke-width="1.9"/>
+    <rect class="leaf" x="92" y="92" width="23" height="23" fill="#e5e7eb" stroke="#fff" stroke-width="1.9"/>
+    <rect class="leaf" x="115" y="115" width="23" height="23" fill="#e5e7eb" stroke="#fff" stroke-width="1.9"/>
+    <rect class="leaf" x="138" y="138" width="23" height="23" fill="#e5e7eb" stroke="#fff" stroke-width="1.9"/>
+    <rect class="leaf" x="161" y="161" width="23" height="23" fill="#e5e7eb" stroke="#fff" stroke-width="1.9"/>
+    <rect width="184" height="184" fill="none" stroke="#8da1b8" stroke-width="1.45"/>
+  </g>
+    <path d="M0 0H40 M31 -8L40 0L31 8" transform="translate(1041 254) rotate(90)" fill="none" stroke="#667c94" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g id="legend" transform="translate(15 10)">
+    <rect x="122" y="509" width="16" height="21" fill="#bacde9"/>
+    <rect x="139" y="509" width="16" height="21" fill="#92acd6"/>
+    <rect x="156" y="509" width="16" height="21" fill="#647eb4"/>
+    <text x="183" y="528" fill="#3c526d" font-size="22" font-weight="500" text-anchor="start">Low-rank blocks</text>
+    <rect x="450" y="509" width="21" height="21" fill="url(#pending-pattern)" stroke="#9cafc3" stroke-width="1.1"/>
+    <text x="482" y="528" fill="#3c526d" font-size="22" font-weight="500" text-anchor="start">Unprocessed blocks</text>
+    <rect x="816" y="509" width="21" height="21" fill="#e5e7eb" stroke="#a5b1c1" stroke-width="1.1"/>
+    <text x="848" y="528" fill="#3c526d" font-size="22" font-weight="500" text-anchor="start">Dense leaves</text>
+  </g>
+</svg>

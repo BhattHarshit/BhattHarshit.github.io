@@ -1,0 +1,2 @@
+{{/* Override kind or supply a title for a named result. */}}
+<div class="math-environment"><strong>{{ .Get "kind" | default "Theorem" }}{{ with .Get "title" }} ({{ . }}){{ end }}.</strong> {{ .Inner | markdownify }}</div>

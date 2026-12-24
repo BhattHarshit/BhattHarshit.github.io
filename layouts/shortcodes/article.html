@@ -1,0 +1,6 @@
+{{/* Pass the target article's folder name. */}}
+{{- with site.GetPage (printf "/explore/articles/%s" (.Get 0)) -}}
+  <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+{{- else -}}
+  {{- errorf "Missing article %q at %s" (.Get 0) .Position -}}
+{{- end -}}

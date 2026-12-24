@@ -1,0 +1,14 @@
+{{/* quote_preview_limit sets the sample size. */}}
+{{ $records := partial "explore/books/quotes.html" . }}
+{{ with $records }}
+  <div class="quote-carousel" data-quote-carousel data-quote-limit="{{ $.Params.quote_preview_limit | default 5 }}" data-pagefind-ignore="all">
+    <div class="quote-carousel-track" id="featured-quotes" tabindex="0" role="region" aria-label="Quotes, horizontally scrollable">
+      {{ range . }}
+        <div class="quote-carousel-item" data-quote-item data-featured="{{ if .featured }}true{{ else }}false{{ end }}">
+          <blockquote>“{{ .text }}”</blockquote>
+          {{ partial "explore/books/attribution.html" . }}
+        </div>{{ end }}
+    </div>
+    <div class="quote-carousel-controls" hidden><button type="button" data-quote-prev aria-label="Previous quote" aria-controls="featured-quotes">‹</button><span data-quote-position aria-live="polite"></span><button type="button" data-quote-next aria-label="Next quote" aria-controls="featured-quotes">›</button>
+    </div>
+  </div>{{ end }}

@@ -1,0 +1,31 @@
+{{/* Match files to metadata before requesting any public URLs. */}}
+{{ $personal := eq .album "personal" }}
+{{ $folder := cond $personal "personal" "images" }}
+{{ $catalog := .page.Resources.Get (printf "%s.yaml" .album) | transform.Unmarshal }}
+{{ $metadata := dict }}
+{{ range $catalog.photos }}
+  {{ $metadata = merge $metadata (dict .image .) }}
+{{ end }}
+
+{{ $photos := slice }}
+{{ $formats := slice ".jpg" ".jpeg" ".png" ".gif" ".webp" ".avif" ".mp4" ".webm" ".m4v" }}
+{{ if not $personal }}{{ $formats = $formats | append ".svg" }}{{ end }}
+{{ range sort (.page.Resources.Match (printf "%s/*" $folder)) "Name" }}
+  {{ $name := path.Base .Name }}
+  {{ if not (in $formats (lower (path.Ext $name))) }}{{ continue }}{{ end }}
+  {{ $key := cond $personal (printf "personal/%s" $name) $name }}
+  {{ $meta := index $metadata $key | default dict }}
+  {{ if $meta.hidden }}{{ continue }}{{ end }}
+  {{ $album := $meta.album | default "Places" }}
+  {{ if $personal }}
+    {{ $album = "Personal" }}
+  {{ else if not (in (slice "Places" "Perspectives" "Wildlife") $album) }}
+    {{ errorf "Unknown album %q for %s" $album $name }}
+  {{ end }}
+  {{ $weight := cond (and (not $personal) (eq $meta.featured true)) -100 1000 }}
+  {{ if isset $meta "weight" }}{{ $weight = $meta.weight }}{{ end }}
+  {{ $photos = $photos | append (dict
+    "resource" . "name" $name "meta" $meta "album" $album "weight" $weight
+    "previewRank" ($meta.preview_rank | default (add 10000 $weight))) }}
+{{ end }}
+{{ return (sort $photos "weight") }}

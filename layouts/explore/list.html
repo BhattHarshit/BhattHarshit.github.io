@@ -1,203 +1,52 @@
 {{ define "main" }}
-<section class="mx-auto px-0 py-5">  <!-- full-bleed: no side gaps -->
-
-  <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8 px-6">{{ .Title }}</h1>
-
-  {{ with .Content }}
-    <div class="prose dark:prose-invert max-w-none mb-12 text-lg text-gray-700 dark:text-gray-300 px-6">
-      {{ . }}
-    </div>
-  {{ end }}
-
-  {{ if .Pages }}
-    {{/* Split: My Tools vs Other Tools (missing or false => Other) */}}
-    {{ $mytools := where .Pages "Params.my_tool" true }}
-    {{ $others  := where .Pages "Params.my_tool" "ne" true }}
-
-    {{ if gt (len $mytools) 0 }}
-      <h2 class="px-6 text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4"></h2>
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-12 px-6">
-        {{ range $mytools.ByWeight }}
-          {{ $p := . }}
-          {{ $href := or $p.Params.external_url $p.RelPermalink }}
-          {{ $isExternal := hasPrefix $href "http" }}
-          {{ $imgRes := $p.Resources.GetMatch ($p.Params.image) }}
-          {{ $alt := or $p.Params.alt $p.Title }}
-          {{ $uid := printf "info-%s" ($p.RelPermalink | urlize) }}
-
-          {{/* Choose short description if available (for the info tab) */}}
-          {{ $desc := "" }}
-          {{ if $p.Params.description }}
-            {{ $desc = $p.Params.description }}
-          {{ else if $p.Summary }}
-            {{ $desc = $p.Summary | plainify }}
-          {{ else if $p.Content }}
-            {{ $desc = $p.Content | plainify | truncate 220 "…" }}
-          {{ end }}
-
-          <div class="flex flex-col items-center text-center">
-            <!-- Clickable icon (unchanged hover/scale) -->
-            <a href="{{ $href }}" {{ if $isExternal }}target="_blank" rel="noopener noreferrer"{{ end }}
-               class="relative block rounded-2xl transition-transform duration-300 ease-out transform hover:scale-110 focus-visible:ring-4 focus-visible:ring-indigo-400/60">
-              {{ if $imgRes }}
-                <img
-                  src="{{ $imgRes.RelPermalink }}"
-                  alt="{{ $alt }}"
-                  class="h-36 w-36 sm:h-40 sm:w-40 object-cover rounded-2xl shadow-lg ring-1 ring-gray-200 dark:ring-gray-700
-                         hover:shadow-2xl hover:ring-indigo-200 dark:hover:ring-indigo-700 transition-all duration-300 ease-out" />
-              {{ else if $p.Params.image }}
-                <img
-                  src="{{ $p.Params.image }}"
-                  alt="{{ $alt }}"
-                  class="h-36 w-36 sm:h-40 sm:w-40 object-cover rounded-2xl shadow-lg ring-1 ring-gray-200 dark:ring-gray-700
-                         hover:shadow-2xl hover:ring-indigo-200 dark:hover:ring-indigo-700 transition-all duration-300 ease-out" />
-              {{ else }}
-                <div
-                  class="h-36 w-36 sm:h-40 sm:w-40 rounded-2xl shadow-lg ring-1 ring-gray-200 dark:ring-gray-700
-                         bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600
-                         flex items-center justify-center text-white text-base font-semibold
-                         transition-transform duration-300 ease-out hover:scale-110 hover:shadow-2xl">
-                  {{ $p.Title }}
-                </div>
-              {{ end }}
-            </a>
-
-            <!-- Title row + info tab -->
-            <div class="mt-4 flex items-center justify-center gap-2">
-              <h3 class="text-base sm:text-xl font-medium text-gray-900 dark:text-gray-100">
-                <a href="{{ $href }}" {{ if $isExternal }}target="_blank" rel="noopener noreferrer"{{ end }}
-                   class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                  {{ $p.Title }}
-                </a>
-              </h3>
-
-              {{ if $desc }}
-                <button
-                  type="button"
-                  class="info-toggle inline-flex items-center justify-center rounded-full
-                         text-gray-600 dark:text-gray-300 ring-5 ring-gray-200 dark:ring-gray-700
-                         bg-white/80 dark:bg-gray-800/80 transition-colors"
-                  aria-expanded="false"
-                  aria-controls="{{ $uid }}"
-                  title="More info">
-                  <i class="fa-solid fa-circle-info text-lg"></i>
-                </button>
-              {{ end }}
-            </div>
-
-            {{ if $desc }}
-              <div id="{{ $uid }}" class="mt-3 hidden max-w-xs text-sm text-gray-700 dark:text-gray-300">
-                {{ $desc }}
-              </div>
-            {{ end }}
-          </div>
-        {{ end }}
-      </div>
+{{/* Preview order and links on Explore. */}}
+<section class="mx-auto px-0 py-5 explore-landing">
+  <h1 class="primary-page-heading text-4xl font-bold text-gray-900 mb-8 px-6">{{ or .Params.browserTitle .Title }}</h1>
+  {{ with .Content }}<div class="prose max-w-none text-lg text-gray-700 px-6">{{ . }}</div>{{ end }}
+  {{ $root := . }}
+  {{ $tools := site.GetPage "/explore/tools" }}
+  <section class="explore-preview-section explore-tools-section">
+    <div class="explore-section-head"><h2>Mathematical Tools</h2></div>
+    {{ with where $tools.RegularPages "Params.my_tool" true }}
+      {{ partial "explore/tools.html" (dict "pages" (first $root.Params.tool_limit .ByWeight) "preview" true) }}
     {{ end }}
+  </section>
 
-    {{ if gt (len $others) 0 }}
-      <h2 class="px-6 mt-12 text-3xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Other useful Tools:</h2>
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-12 py-7 px-1">
-        {{ range $others.ByWeight }}
-          {{ $p := . }}
-          {{ $href := or $p.Params.external_url $p.RelPermalink }}
-          {{ $isExternal := hasPrefix $href "http" }}
-          {{ $imgRes := $p.Resources.GetMatch ($p.Params.image) }}
-          {{ $alt := or $p.Params.alt $p.Title }}
-          {{ $uid := printf "info-%s" ($p.RelPermalink | urlize) }}
+  {{ with site.GetPage "/explore/articles" }}<section class="explore-preview-section">
+      <div class="explore-section-head"><h2 id="articles">Articles</h2></div>
+      {{ $articleState := partial "explore/article-list.html" . }}
+      <ul class="explore-article-list">{{ range first $articleState.limit $articleState.pages }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><p>{{ or .Params.description (.Summary | plainify) }}</p></li>
+        {{ end }}</ul>
+      {{ if $articleState.hasMore }}
+        <div class="articles-more-row"><a class="articles-more" href="{{ .RelPermalink }}">See more <span aria-hidden="true">→</span></a>
+        </div>
+      {{ end }}
+    </section>{{ end }}
 
-          {{/* short description for the info tab */}}
-          {{ $desc := "" }}
-          {{ if $p.Params.description }}
-            {{ $desc = $p.Params.description }}
-          {{ else if $p.Summary }}
-            {{ $desc = $p.Summary | plainify }}
-          {{ else if $p.Content }}
-            {{ $desc = $p.Content | plainify | truncate 220 "…" }}
-          {{ end }}
-
-          <div class="flex flex-col items-center text-center">
-            <a href="{{ $href }}" {{ if $isExternal }}target="_blank" rel="noopener noreferrer"{{ end }}
-               class="relative block rounded-2xl transition-transform duration-300 ease-out transform hover:scale-110 focus-visible:ring-4 focus-visible:ring-indigo-400/60">
-              {{ if $imgRes }}
-                <img
-                  src="{{ $imgRes.RelPermalink }}"
-                  alt="{{ $alt }}"
-                  class="h-36 w-36 sm:h-40 sm:w-40 object-cover rounded-2xl shadow-lg ring-1 ring-gray-200 dark:ring-gray-700
-                         hover:shadow-2xl hover:ring-indigo-200 dark:hover:ring-indigo-700 transition-all duration-300 ease-out" />
-              {{ else if $p.Params.image }}
-                <img
-                  src="{{ $p.Params.image }}"
-                  alt="{{ $alt }}"
-                  class="h-36 w-36 sm:h-40 sm:w-40 object-cover rounded-2xl shadow-lg ring-1 ring-gray-200 dark:ring-gray-700
-                         hover:shadow-2xl hover:ring-indigo-200 dark:hover:ring-indigo-700 transition-all duration-300 ease-out" />
-              {{ else }}
-                <div
-                  class="h-36 w-36 sm:h-40 sm:w-40 rounded-2xl shadow-lg ring-1 ring-gray-200 dark:ring-gray-700
-                         bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600
-                         flex items-center justify-center text-white text-base font-semibold
-                         transition-transform duration-300 ease-out hover:scale-110 hover:shadow-2xl">
-                  {{ $p.Title }}
-                </div>
-              {{ end }}
-            </a>
-
-            <div class="mt-4 flex items-center justify-center gap-2">
-              <h3 class="text-base sm:text-xl font-medium text-gray-900 dark:text-gray-100">
-                <a href="{{ $href }}" {{ if $isExternal }}target="_blank" rel="noopener noreferrer"{{ end }}
-                   class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                  {{ $p.Title }}
-                </a>
-              </h3>
-
-              {{ if $desc }}
-                <button
-                  type="button"
-                  class="info-toggle inline-flex items-center justify-center rounded-full
-                         text-gray-600 dark:text-gray-300 ring-5 ring-gray-200 dark:ring-gray-700
-                         bg-white/80 dark:bg-gray-800/80 transition-colors"
-                  aria-expanded="false"
-                  aria-controls="{{ $uid }}"
-                  title="More info">
-                  <i class="fa-solid fa-circle-info text-lg"></i>
-                </button>
-              {{ end }}
-            </div>
-
-            {{ if $desc }}
-              <div id="{{ $uid }}" class="mt-3 hidden max-w-xs text-sm text-gray-700 dark:text-gray-300">
-                {{ $desc }}
-              </div>
-            {{ end }}
-          </div>
-        {{ end }}
+  {{ with site.GetPage "/explore/books" }}{{ partial "explore/books/preview.html" . }}{{ end }}
+  {{ with site.GetPage "/explore/photography" }}{{ partial "explore/photography/preview.html" . }}{{ end }}
+  {{ with site.GetPage "/news" }}<section class="explore-preview-section explore-news-section">
+      <div class="explore-section-head">
+        <h2>News</h2><a href="{{ .RelPermalink }}">News archive <span aria-hidden="true">→</span></a>
       </div>
-    {{ end }}
-  {{ else }}
-    <p class="text-gray-500 dark:text-gray-400 px-6">No items available yet.</p>
-  {{ end }}
+      {{ $newsPage := . }}
+      <div class="explore-news-grid">{{ range first $root.Params.news_limit (sort .Params.news "date" "desc") }}
+          <article class="explore-news-card">
+            {{ $href := printf "%s#news-%s" $newsPage.RelPermalink (or .slug (.title | urlize)) }}
+            {{ if and .read_more .slug }}
+              {{ $href = printf "%s#%s" $newsPage.RelPermalink .slug }}
+            {{ end }}
+            {{ with .image }}<a href="{{ $href }}"><img src="{{ printf "images/news/%s" . | relURL }}" alt="" loading="lazy"></a>{{ end }}
+            <div class="explore-news-copy"><time datetime="{{ .date }}">{{ time.Format "January 2, 2006" .date }}</time>
+              <h3><a href="{{ $href }}">{{ .title }}</a>
+              </h3>
+              {{ with .paragraphs }}
+                <p>{{ index . 0 | markdownify }}</p>
+              {{ end }}{{ if or .read_more (gt (len (.paragraphs | default (slice))) 1) }}<a class="explore-read" href="{{ $href }}">Read more →</a>{{ else if and .url (not (in (delimit (.paragraphs | default (slice)) " ") "](")) }}<a class="explore-read" href="{{ .url }}" {{ if hasPrefix .url "http" }}target="_blank" rel="noopener noreferrer"{{ end }}>Related link ↗</a>{{ end }}
+            </div>
+          </article>{{ end }}</div>
+    </section>{{ end }}
+
 </section>
-
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.info-toggle').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('aria-controls');
-        const panel = document.getElementById(id);
-        const open = btn.getAttribute('aria-expanded') === 'true';
-
-        btn.setAttribute('aria-expanded', String(!open));
-        panel && panel.classList.toggle('hidden', open);
-
-        // subtle active look when open
-        btn.classList.toggle('text-indigo-700', !open);
-        btn.classList.toggle('ring-indigo-200', !open);
-        btn.classList.toggle('bg-indigo-50', !open);
-        btn.classList.toggle('dark:text-indigo-300', !open);
-        btn.classList.toggle('dark:ring-indigo-700', !open);
-        btn.classList.toggle('dark:bg-indigo-900/30', !open);
-      });
-    });
-  });
-</script>
 {{ end }}

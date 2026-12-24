@@ -1,0 +1,4 @@
+{{/* Enable analytics and set siteCode for production. */}}
+{{ $cfg := site.Params.analytics }}{{ if and (eq hugo.Environment "production") $cfg.enabled $cfg.sitecode }}
+<script>if(location.hostname === {{ (urls.Parse site.BaseURL).Hostname | jsonify | safeJS }}){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter={{ (printf "https://%s.goatcounter.com/count" $cfg.sitecode) | jsonify | safeJS }};document.head.append(s);}</script>
+{{ end }}

@@ -1,0 +1,224 @@
+/* Navigation, page outline and scroll controls. */
+
+[hidden] {
+  display: none !important;
+}
+.site-mobile-controls {
+  gap: 12px;
+}
+#nav-menu {
+  white-space: nowrap;
+}
+#mobile-menu {
+  max-height: calc(100dvh - 64px);
+  overflow: auto;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  #nav-menu {
+    display: none !important;
+  }
+  .site-mobile-controls {
+    display: flex !important;
+  }
+  #mobile-menu:not(.hidden) {
+    display: block !important;
+  }
+}
+@media (min-width: 1024px) {
+  #nav-menu {
+    gap: 1.5rem;
+  }
+  #nav-menu > * {
+    margin-left: 0 !important;
+  }
+  #mobile-menu {
+    display: none !important;
+  }
+}
+#site-main {
+  position: relative;
+}
+.page-toc {
+  margin: 0 1.5rem 1.2rem;
+  color: #4b5563;
+  font-size: 0.875rem;
+}
+.page-toc summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: #374151;
+}
+.page-toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  border-left: 1px solid #e5e7eb;
+}
+.page-toc li a {
+  display: block;
+  padding: 4px 10px;
+  border-left: 2px solid transparent;
+  margin-left: -1px;
+  text-decoration: none;
+}
+.page-toc a[aria-current='location'] {
+  border-color: #6366f1;
+  color: #4f46e5;
+}
+#site-main h2[id],
+#site-main h3[id],
+#site-main h4[id] {
+  scroll-margin-top: 95px;
+}
+@media (min-width: 1024px) {
+  .page-toc.toc-in-margin {
+    position: absolute;
+    top: 40px;
+    left: calc(100% - 4px);
+    width: var(--toc-width, 205px);
+    margin: 0;
+    height: calc(100% - 40px);
+    pointer-events: none;
+  }
+  .page-toc.toc-in-margin details {
+    position: sticky;
+    top: 95px;
+    max-height: calc(100vh - 115px);
+    overflow: auto;
+    pointer-events: auto;
+  }
+  .page-toc.toc-in-margin summary {
+    list-style: none;
+    cursor: default;
+  }
+  .page-toc.toc-in-margin summary::-webkit-details-marker {
+    display: none;
+  }
+}
+:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 3px;
+}
+@media (min-width: 1024px) {
+  .primary-page-heading {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+  .primary-page-heading + * {
+    margin-top: 0 !important;
+  }
+}
+.global-scroll-top {
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+}
+.global-scroll-top:not(.show) {
+  visibility: hidden;
+}
+.global-scroll-top.show {
+  visibility: visible;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .global-scroll-top {
+    transition: none !important;
+  }
+}
+.page-toc:not(.toc-in-margin) {
+  max-width: 100%;
+  border-left: 1px solid #e5e7eb;
+  padding-left: 0.7rem;
+}
+.page-toc.toc-in-margin {
+  z-index: 2;
+}
+.page-toc a {
+  overflow-wrap: anywhere;
+}
+.page-toc.toc-in-margin summary {
+  font-size: 0.84rem;
+}
+.page-toc li a {
+  line-height: 1.4;
+}
+.page-toc li[data-level='3'] a {
+  padding-left: 17px;
+}
+.page-toc li[data-level='4'] a {
+  padding-left: 25px;
+}
+.page-toc.toc-in-margin {
+  font-size: clamp(0.72rem, 0.85vw, 0.875rem);
+}
+.my-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 36px);
+  align-items: start;
+  padding: 0;
+}
+.tools-archive .my-tools-grid {
+  padding: 0 1.5rem;
+}
+@media (max-width: 600px) {
+  .my-tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+#site-main .site-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #4f46e5;
+  font-size: 0.95rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  text-decoration: none;
+  margin: 0 0 1.1rem;
+}
+#site-main .site-back:hover {
+  text-decoration: underline;
+}
+.global-scroll-top {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 60;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid #dddddd;
+  background: #ffffff;
+  color: #333333;
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+.global-scroll-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.global-scroll-top:hover {
+  color: #4f46e5;
+  border-color: #4f46e5;
+}

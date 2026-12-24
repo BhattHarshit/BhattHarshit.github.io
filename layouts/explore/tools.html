@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{/* Tool groups share the same card layout. */}}
+<section class="mx-auto px-0 py-5 tools-archive">
+  <h1 class="text-4xl font-bold text-gray-900 mb-4 px-6">{{ .Params.heading }}</h1>
+  <a href="{{ "explore/" | relURL }}" class="inline-flex items-center text-indigo-600 hover:underline mb-6 px-6"><i class="fas fa-arrow-left mr-2" aria-hidden="true"></i>Back to Explore</a>
+  {{ $developed := where .RegularPages "Params.my_tool" true }}
+  {{ $other := where .RegularPages "Params.my_tool" "ne" true }}
+  {{ range slice (dict "title" "Developed Tools" "pages" $developed) (dict "title" "Other Useful Tools" "pages" $other) }}
+    {{ if .pages }}
+      <section class="explore-preview-section">
+        <h2 class="explore-tools-label">{{ .title }}</h2>
+        {{ partial "explore/tools.html" (dict "pages" .pages.ByWeight "preview" false) }}
+      </section>
+    {{ end }}
+  {{ end }}
+</section>
+{{ end }}

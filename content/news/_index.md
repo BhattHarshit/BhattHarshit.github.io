@@ -1,15 +1,25 @@
 ---
+# Use a unique slug and date. Add image, url or read_more with details.
+build:
+  publishResources: false
+show_in_menu: false
 title: "News"
 browserTitle: "News"
 date: 2026-07-05
 draft: false
 
 news:
+  - slug: "adaptive-hodlr-preprint"
+    title: "New preprint: \"Adaptive Matrix-Free HODLR Approximation with Global Error Control.\""
+    date: "2026-11-30"
+    url: "https://arxiv.org/abs/2611.40382"
+    paragraphs:
+      - "Check it out on [arXiv](https://arxiv.org/pdf/2611.40382v1)."
+
   - slug: ""
     title: "Build your website with ease!"
     date: "2026-09-14"
-    # image: ""
-    url: "https://bhattharshit.github.io/explore/academic-websites/"
+    url: "/explore/academic-websites/"
     paragraphs:
       - "Released a collection of open-source templates for building professional academic websites; check it out to go live."
     
@@ -67,7 +77,6 @@ news:
   - slug: "leading-siam-chapter"
     title: "Leading the SIAM Chapter at NC State"
     date: "2025-09-10"
-    # image: "siam.jpeg"
     url: "https://siam.wordpress.ncsu.edu/"
     paragraphs:
       - "I am delighted to serve as President of the Society for Industrial and Applied Mathematics Student Chapter at NC State."
@@ -85,7 +94,6 @@ news:
   - slug: "advisor-asian-students-association"
     title: "Advising the Asian Students Association"
     date: "2024-11-10"
-    # image: "ASAadvisor.jpeg"
     url: "https://www.instagram.com/ncsuasa/"
     paragraphs:
       - "Started serving as an advisor to the Asian Students Association at NC State. I look forward to rich discussions that support student leadership, cultural engagement, and community-building initiatives across campus."

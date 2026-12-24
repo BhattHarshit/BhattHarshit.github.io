@@ -1,0 +1,68 @@
+/* Homepage spacing for sections, content blocks and list items. */
+.home-content {
+  --section-gap: 2rem;
+  --content-gap: 1rem;
+  --list-gap: 0.25rem;
+  padding-top: 3rem;
+  gap: var(--section-gap);
+}
+
+.home-content,
+.home-content > section {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-content > section {
+  gap: var(--content-gap);
+  line-height: 1.625;
+  color: #374151;
+}
+
+.home-content h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 2rem;
+  color: #1f2937;
+}
+
+.home-content ul {
+  list-style: disc outside;
+  padding-inline-start: 1.5rem;
+}
+
+.home-content li + li {
+  margin-top: var(--list-gap);
+}
+
+.home-content li::marker {
+  color: #4b5563;
+}
+
+.home-content section a {
+  color: #4f46e5;
+}
+
+.home-content section a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.home-news time {
+  display: inline-block;
+  margin-inline-start: 0.55rem;
+  font-size: 0.83rem;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.home-news p {
+  font-size: 0.9rem;
+}
+
+.home-main {
+  padding-bottom: 1.1rem;
+}
+
+.home-footer {
+  margin-top: 1.5rem;
+}

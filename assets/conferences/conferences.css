@@ -1,0 +1,158 @@
+/* Conferences page layout. */
+.talks-page li::marker {
+  font-weight: 400;
+  color: #4b5563;
+  font-size: 1em;
+}
+.talks-page h3 {
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+}
+.talks-page li strong {
+  font-weight: 500;
+}
+
+.talks-page ul {
+  padding-inline-start: 1.625em;
+}
+.talks-page ul > li {
+  padding-inline-start: 0.375em;
+}
+.prose.talks-page ul > li::marker {
+  color: #4b5563;
+  font-weight: 400;
+}
+.talks-page.prose li {
+  margin-top: 0.36rem;
+  margin-bottom: 0.36rem;
+  line-height: 1.55;
+}
+.talks-page.prose ul {
+  margin-top: 0.55rem;
+  margin-bottom: 0.65rem;
+}
+.talks-page section {
+  margin-top: 1.15rem !important;
+}
+.talks-page section:first-of-type {
+  margin-top: 0 !important;
+}
+.talks-page.prose h3 {
+  margin-bottom: 0.45rem;
+}
+.event-meta {
+  color: #374151;
+  font-size: inherit;
+}
+#site-main .talks-page .event-material,
+#site-main .talks-page .event-detail-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  vertical-align: baseline;
+  white-space: nowrap;
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  margin: 0 0.1rem 0 0.35rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+}
+#site-main .talks-page .event-material {
+  border: 1px solid #c7d2fe;
+  background: #eef2ff;
+  color: #4338ca;
+}
+#site-main .talks-page .event-detail-toggle {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  color: #475569;
+}
+#site-main .talks-page .event-detail-toggle:hover,
+#site-main .talks-page .event-material:hover {
+  border-color: #818cf8;
+  color: #4338ca;
+}
+#site-main .talks-page .event-detail-panel {
+  padding: 0.3rem 0.7rem;
+  margin: 0.25rem 0 0.45rem;
+  border-left: 2px solid #c7d2fe;
+  font-size: 0.88rem;
+  color: #4b5563;
+}
+#site-main .talks-page .event-detail-panel p {
+  margin: 0.2rem 0;
+}
+#site-main .talks-page .event-detail-toggle[aria-expanded='true'] span {
+  transform: rotate(180deg);
+}
+#site-main .talks-page .event-title,
+#site-main .talks-page .event-title a,
+#site-main .talks-page .event-title .research-title-no-link {
+  font-weight: 400;
+  color: #111827;
+  text-decoration: none;
+}
+#site-main .talks-page .event-title a {
+  color: #4f46e5;
+  font-weight: 400;
+  text-decoration: none;
+}
+#site-main .talks-page .event-title a:hover,
+#site-main .talks-page .event-title a:focus-visible {
+  color: #4f46e5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.research-links a {
+  color: #111827;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+.research-links a:hover {
+  color: #111827;
+  text-decoration: underline;
+}
+.research-title-no-link {
+  font-weight: 500;
+}
+.event-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.45rem;
+  padding: 0.12rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(79, 70, 229, 0.18);
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.08), rgba(99, 102, 241, 0.14));
+  color: #4f46e5;
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.event-status-badge::before {
+  content: '';
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 9999px;
+  background: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+.talks-page section:first-of-type h3,
+.publication-page section:first-of-type h3 {
+  margin-top: 0;
+}
+.talks-page section,
+.publication-page section {
+  margin-top: 1.75rem;
+}
+.talks-page section:first-of-type,
+.publication-page section:first-of-type,
+.talks-page section.direct-list {
+  margin-top: 0;
+}

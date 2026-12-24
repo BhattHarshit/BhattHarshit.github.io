@@ -1,0 +1,73 @@
+{{ define "main" }}
+{{/* reading_limit applies per category. quote_list_limit controls quotes. */}}
+
+{{ $books := .Resources.Get "books.yaml" | transform.Unmarshal }}
+{{ $readingLimit := int (.Params.reading_limit | default 2) }}
+{{ if lt $readingLimit 1 }}{{ $readingLimit = 2 }}{{ end }}
+<section class="max-w-5xl mx-auto px-6 py-5 reading-collection">
+  <a class="site-back" href="{{ "explore/" | relURL }}"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Explore</a>
+  <h1 class="text-3xl font-bold mb-6">{{ .Params.heading }}</h1>
+
+  {{ range slice "Mathematics & writing" "Beyond mathematics" "Essays & articles" }}
+    {{ $category := . }}
+    {{ $heading := title $category }}
+    {{ with where $books "category" $category }}
+      <section class="reading-group{{ if eq $category "Essays & articles" }} reading-essays{{ end }}">
+        <h2>{{ $heading }}</h2>
+        <ul class="book-list">
+          {{ range first $readingLimit . }}{{ partial "explore/books/item.html" . }}{{ end }}
+        </ul>
+        {{ if gt (len .) $readingLimit }}
+          <details class="reading-expand reading-remainder">
+            <summary>
+            <span class="reading-more-label">See more ({{ sub (len .) $readingLimit }}) <span aria-hidden="true">↓</span></span>
+            <span data-pagefind-ignore="all" class="reading-less">See less <span aria-hidden="true">↑</span></span>
+            <span class="sr-only"> in {{ $heading }}</span>
+            </summary>
+            <ul class="book-list">
+              {{ range after $readingLimit . }}{{ partial "explore/books/item.html" . }}{{ end }}
+            </ul>
+          </details>
+        {{ end }}
+      </section>
+    {{ end }}
+  {{ end }}
+  {{ $records := partial "explore/books/quotes.html" . }}
+  {{ $limit := .Params.quote_list_limit | default 5 }}
+  {{ with where $records "original" false }}
+    <section class="reading-group">
+      <h2 id="quotes">Quotes</h2>
+      <ul class="reading-quotes">{{ range first $limit . }}{{ partial "explore/books/quote.html" . }}{{ end }}
+      </ul>
+      {{ if gt (len .) $limit }}
+        <details class="reading-expand quote-expand">
+          <summary>More quotes</summary>
+          <ul class="reading-quotes">{{ range after $limit . }}{{ partial "explore/books/quote.html" . }}{{ end }}
+          </ul>
+        </details>
+      {{ end }}
+    </section>
+  {{ end }}
+  {{ with where $records "original" true }}
+    <section class="reading-group">
+      <h2 id="reflections">Personal Reflections</h2>
+      <ul class="reading-quotes">
+        {{ range . }}
+          <li id="{{ .id }}">
+            <div class="book-quote">
+              <p class="italic">“{{ .text }}”</p>
+              {{ $work := .work | default "" }}
+              {{ if eq $work "Personal reflection" }}{{ $work = "" }}{{ end }}
+              {{ if or $work .context .source .story }}
+                {{ partial "explore/books/attribution.html" (dict
+                  "work" $work "context" .context "source" .source "story" .story) }}
+              {{ end }}
+            </div>
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+  {{ with .Content }}<div class="prose max-w-none">{{ . }}</div>{{ end }}</section>
+
+{{ end }}

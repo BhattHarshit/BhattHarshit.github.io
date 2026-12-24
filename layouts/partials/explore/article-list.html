@@ -1,0 +1,5 @@
+{{/* Share the preview count and archive visibility across article links. */}}
+{{- $pages := .RegularPages.ByWeight -}}
+{{- $limit := int (.Params.preview_limit | default 1) -}}
+{{- if lt $limit 1 }}{{ $limit = 1 }}{{ end -}}
+{{- return (dict "pages" $pages "limit" $limit "hasMore" (gt (len $pages) $limit)) -}}

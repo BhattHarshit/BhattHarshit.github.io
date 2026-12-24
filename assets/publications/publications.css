@@ -1,0 +1,157 @@
+/* Publications page layout. */
+
+.publication-group {
+  margin-top: 1.75rem;
+}
+.publication-group h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.7rem;
+}
+.publication-list {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.publication-list.numbered {
+  list-style: decimal;
+}
+.publication-list.plain {
+  list-style: none;
+  padding-left: 0;
+}
+.publication-list > li {
+  padding-left: 0.15rem;
+  margin-bottom: 1.05rem;
+  line-height: 1.55;
+  font-weight: 400;
+}
+.publication-list > li::marker {
+  font-weight: 400;
+  color: #4b5563;
+  font-size: 1em;
+}
+.publication-title {
+  font-weight: 400;
+  color: #111827;
+}
+.publication-title a {
+  color: inherit;
+}
+.publication-title a:hover {
+  text-decoration: underline;
+}
+.publication-authors {
+  margin-top: 0.18rem;
+  color: #374151;
+}
+.publication-authors em,
+.publication-authors strong {
+  font-weight: 600;
+  font-style: normal;
+}
+.publication-venue {
+  font-style: italic;
+  color: #4b5563;
+}
+.publication-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 15px;
+  color: #4f46e5;
+  font-size: 0.875rem;
+}
+.publication-actions a,
+.publication-actions button {
+  color: inherit;
+  text-decoration: none;
+}
+.publication-actions a:hover,
+.publication-actions button:hover {
+  text-decoration: underline;
+}
+.publication-actions:empty {
+  display: none;
+}
+.publication-actions .publication-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #c7d2fe;
+  background: #eef2ff;
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-weight: 600;
+}
+.publication-code:hover {
+  background: #e0e7ff;
+}
+.publication-panel {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 2px solid #c7d2fe;
+  background: #f9fafb;
+  max-width: 100%;
+}
+.publication-panel pre {
+  overflow: auto;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+}
+.publication-copy {
+  color: #4f46e5;
+  font-size: 0.85rem;
+}
+.copy-status {
+  margin-left: 10px;
+  font-size: 0.8rem;
+}
+.publication-archive .publication-group:first-of-type {
+  margin-top: 0;
+}
+.publication-authors,
+.publication-venue {
+  font-size: 0.94rem;
+}
+.publication-actions {
+  margin-top: 0.27rem;
+}
+.publication-list li[id] {
+  scroll-margin-top: 95px;
+}
+.publication-list > li:last-child {
+  margin-bottom: 0;
+}
+
+.publication-list {
+  padding-inline-start: 1.625em;
+}
+.publication-list > li {
+  padding-inline-start: 0.375em;
+}
+.publication-list.plain {
+  padding-inline-start: 0;
+}
+.publication-list.plain > li {
+  padding-inline-start: 0;
+}
+.publication-author-details {
+  display: inline;
+}
+.publication-author-details summary {
+  display: inline;
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.publication-author-details summary::-webkit-details-marker {
+  display: none;
+}
+.publication-author-details[open] {
+  display: block;
+}
+.publication-author-details[open] > div {
+  padding: 0.35rem 0;
+  font-size: 0.9em;
+}

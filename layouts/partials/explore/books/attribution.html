@@ -1,0 +1,23 @@
+{{/* Omit the author for personal reflections. Keep existing sentence endings. */}}
+<div class="quote-attribution">
+  {{- range $field := slice "author" "work" "context" }}
+    {{- with index $ $field }}
+      {{- $text := strings.TrimSpace . -}}
+      {{- if eq $field "author" -}}
+        <span class="quote-author">{{ $text }}</span>
+      {{- else if eq $field "work" -}}
+        <cite>{{ $text }}</cite>
+      {{- else -}}
+        {{ $text }}
+      {{- end -}}
+      {{- if not (findRE `[.!?…][”’"')]*$` $text) }}.{{ end }}{{ " " }}
+    {{- end }}
+  {{- end }}
+  {{- with .source }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Source&nbsp;<span aria-hidden="true">↗</span></a>{{ end }}
+  {{- with .story }}
+    <details class="quote-story">
+      <summary>Story behind it</summary>
+      <div>{{ . | markdownify }}</div>
+    </details>
+  {{- end }}
+</div>

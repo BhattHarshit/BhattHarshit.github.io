@@ -1,0 +1,175 @@
+# File order within each category. featured prioritizes the shelf. type: essay skips it.
+# Optional: notes, story, url, pdf, link_label, pdf_label, cover_remote, cover_alternate.
+# Mathematics & writing
+- id: higham
+  title: Handbook of Writing for the Mathematical Sciences
+  author: Nicholas J. Higham
+  category: Mathematics & writing
+  edition: Third edition, SIAM, 2020
+  featured: true
+  url: https://nhigham.com/handbook-of-writing-for-the-mathematical-sciences/
+  notes: >-
+    Professor Alen Alexanderian recommended this book to me during a meeting, and it's a great one.
+    Higham explains the essentials of scientific writing in simple terms, whether you're writing a research article or an entire book.
+    I highly recommend it if you're an early-career researcher.
+  cover: /images/reading/higham.svg
+  isbn: "9781611976090"
+  cover_remote: https://pictures.abebooks.com/isbn/9781611976090-us.jpg
+  cover_alternate: https://covers.openlibrary.org/b/isbn/9781611976090-L.jpg?default=false
+
+- id: matrix-computations
+  title: Matrix Computations
+  author: Gene H. Golub and Charles F. Van Loan
+  category: Mathematics & writing
+  edition: Fourth edition, Johns Hopkins University Press, 2013
+  featured: true
+  url: https://www.press.jhu.edu/books/title/10678/matrix-computations
+  notes: >-
+    This is one of the best books for applied mathematicians.
+    It's a comprehensive reference on matrix factorizations and numerical methods for least squares and eigenvalue problems.
+  cover: /images/reading/matrix-computations.svg
+  isbn: "9781421407944"
+  cover_remote: https://cdn.shopify.com/s/files/1/0674/5433/7265/files/9781421407944_p0.jpg?v=1765320841
+  cover_alternate: https://covers.openlibrary.org/b/isbn/9781421407944-L.jpg?default=false
+
+- id: woos-wonderful-world-of-maths
+  title: Woo’s Wonderful World of Maths
+  author: Eddie Woo
+  category: Mathematics & writing
+  edition: Pan Macmillan Australia, 2018
+  url: https://books.google.com/books?id=6m5JuQEACAAJ
+  notes: >-
+    A friend gifted me this book during my MSc at NIT Trichy. Eddie Woo here presents a mathematical perspective on the things we encounter in everyday life.
+  cover: /images/reading/woos-wonderful-world-of-maths.svg
+  isbn: "9781760554217"
+  cover_remote: https://books.google.com/books/content?id=6m5JuQEACAAJ&printsec=frontcover&img=1&zoom=1
+
+- id: numerical-linear-algebra
+  title: Numerical Linear Algebra
+  author: Lloyd N. Trefethen and David Bau III
+  category: Mathematics & writing
+  edition: Twenty-fifth anniversary edition, SIAM, 2022
+  featured: true
+  url: https://epubs.siam.org/doi/book/10.1137/1.9781611977165
+  notes: >-
+    This is another well-known introduction to numerical linear algebra.
+    The lectures in this book explain the difference between an ill-conditioned problem and an unstable algorithm.
+  cover: /images/reading/numerical-linear-algebra.svg
+  isbn: "9781611977158"
+  cover_remote: https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1678258389i/80974632.jpg
+  cover_alternate: https://covers.openlibrary.org/b/isbn/9781611977158-L.jpg?default=false
+
+- id: journey-through-genius
+  title: Journey through Genius
+  author: William Dunham
+  category: Mathematics & writing
+  edition: Penguin Books, 1991
+  url: https://www.penguinrandomhouse.com/books/321034/journey-through-genius-by-william-dunham/
+  notes: >-
+    How often do we learn a theorem and its proof without hearing the story behind it?
+    In this book, Dunham gives us all three, from Archimedes to Cantor.
+  cover: /images/reading/journey-through-genius.svg
+  isbn: "9780140147391"
+  cover_remote: https://covers.openlibrary.org/b/isbn/9780140147391-L.jpg?default=false
+  cover_alternate: https://images.penguinrandomhouse.com/cover/9780140147391
+
+- id: style
+  title: 'Style: Lessons in Clarity and Grace'
+  author: Joseph M. Williams and Joseph Bizup
+  category: Mathematics & writing
+  edition: Thirteenth edition, Pearson
+  url: https://www.pearson.com/en-us/subject-catalog/p/style-lessons-in-clarity-and-grace/P200000002140/9780135171844
+  notes: >-
+    I found this book when I first started working on my writing.
+    It shows you different ways to express your thoughts and bring a little beauty to your words.
+  cover: /images/reading/style.svg
+  isbn: "9780135171844"
+  cover_remote: https://www.pearson.com/store/pmccommercewebservices/v2/medias/size-W370-A1030-00-26-86-A103000268640-A103000268640-Lrg.jpg?context=bWFzdGVyfGltYWdlc3wxNTg3ODB8aW1hZ2UvanBlZ3xzeXMtbWFzdGVyL2ltYWdlcy9oNjIvaGEyLzE1NTY5NzM5MzUwMDQ2L3NpemVfVzM3MF8vQTEwMzAvMDAvMjYvODYvQTEwMzAwMDI2ODY0MC9BMTAzMDAwMjY4NjQwX0xyZy5qcGd8MGU0YzgzYzJhNDAwYWFlNDEzODliZWZiZmM1ZmMxOTNmZmVlNjAxMzM4OGIwYzhkOGI0MjZiNmM4YTE3ZjYyMw
+
+
+# Beyond mathematics
+- id: ramcharitmanas
+  title: Ramcharitmanas
+  author: Goswami Tulsidas
+  category: Beyond mathematics
+  edition: Original Awadhi text
+  url: https://heritage.iitk.ac.in/RCM
+  link_label: Read book
+  notes: >-
+    It’s hard to put this into words; you’ll genuinely find yourself shedding tears as you read. Across seven kāṇḍas, Tulsidas retells the story of Rama in Awadhi, and the telling itself becomes a prayer.
+  cover: /images/reading/ramcharitmanas.svg
+  cover_remote: https://hindunidhi.com/wp-content/uploads/2024/12/ramcharitmanas.webp
+
+- id: zero-to-one
+  title: Zero to One
+  author: Peter Thiel with Blake Masters
+  category: Beyond mathematics
+  edition: Crown Business, 2014
+  url: https://www.penguinrandomhouse.com/books/234730/zero-to-one-by-peter-thiel-with-blake-masters/
+  notes: >-
+    When I first got curious about finance, I went through quite a few books.
+    This one is an easy-to-follow introduction to startups and what it takes to build something new.
+  cover: /images/reading/zero-to-one.svg
+  isbn: "9780804139298"
+  cover_remote: https://covers.openlibrary.org/b/isbn/9780804139298-L.jpg?default=false
+
+- id: yogananda
+  title: Autobiography of a Yogi
+  author: Paramahansa Yogananda
+  category: Beyond mathematics
+  edition: First published in 1946
+  featured: true
+  url: https://yogananda.org/autobiography-of-a-yogi
+  notes: >-
+    With its lively stories, rich characters, and distinct perspective on life, this autobiography can take you to another world.
+    Yogananda writes about his spiritual life, teachings, and experiences in India and the United States.
+    Some parts may seem unreal and astonishing, yet you will eagerly wait to see what happens next.
+  cover: /images/reading/yogananda.svg
+  isbn: "9780876120798"
+  cover_remote: https://bookstore.yogananda-srf.org/wp-content/uploads/Autobiograpy-of-a-Yogi-Front-Cover-English.jpg
+
+- id: leaders-eat-last
+  title: Leaders Eat Last
+  author: Simon Sinek
+  category: Beyond mathematics
+  edition: Portfolio, 2017
+  url: https://www.penguinrandomhouse.com/books/311389/leaders-eat-last-by-simon-sinek/
+  notes: >-
+    The title comes from a U.S. Marine Corps tradition where the most junior Marines eat first and senior officers wait. 
+    Through real-world stories, the book shows why great leaders protect their teams and build trust.
+  cover: /images/reading/leaders-eat-last.svg
+  isbn: "9781591848011"
+  cover_remote: https://covers.openlibrary.org/b/isbn/9781591848011-L.jpg?default=false
+  cover_alternate: https://images.penguinrandomhouse.com/cover/9781591848011
+
+# Essays & articles
+- id: halmos
+  title: How to Write Mathematics
+  author: Paul R. Halmos
+  category: Essays & articles
+  edition: L’Enseignement Mathématique 16 (1970), 123–152
+  type: essay
+  url: https://www.e-periodica.ch/view/ens-001/1970/16/59
+  pdf: https://www.e-periodica.ch/cntmng?pid=ens-001%3A1970%3A16%3A%3A59
+  notes: I feel every math student should read this.
+
+- id: a-mathematicians-apology
+  title: A Mathematician’s Apology
+  author: G. H. Hardy
+  category: Essays & articles
+  edition: Cambridge University Press, first published in 1940
+  type: essay
+  url: https://archive.org/details/AMathematiciansApology-G.h.Hardy
+  notes: >-
+    How does a mathematician justify a lifetime spent doing mathematics? Hardy shares his thoughts on it, and this essay remains a fascinating and widely read defense of pure math.
+
+# - id: mathematical-writing
+#   title: Mathematical Writing
+#   author: Donald E. Knuth, Tracy Larrabee, and Paul M. Roberts
+#   category: Essays & articles
+#   edition: Stanford University, CS 209, fall 1987
+#   type: essay
+#   url: https://cs.stanford.edu/~knuth/klr.html
+#   link_label: About the course
+#   pdf: https://cs.stanford.edu/~knuth/papers/cs1193.pdf
+#   pdf_label: Read the notes (PDF)

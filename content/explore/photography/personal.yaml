@@ -1,0 +1,288 @@
+# image: personal/filename.jpg. Newest dates first, then weight. hidden excludes an item.
+# Layout: row, span (1 or 2), align (left or right), featured (full width unless span is set).
+# Details: title, alt, story, location, date, crop, focal, width, height, preview, preview_large, poster, still.
+photos:
+  - image: personal/nc-state-lectern.jpg
+    title: In focus
+    alt: During an event at NC State
+    width: 2976
+    height: 1984
+    date: "2024-05"
+    story: |
+      This was more of a pose than a speech. The photographer (Md. Abid) knows the fun story behind it.
+    preview: previews/personal-nc-state-lectern-800.webp
+    preview_large: previews/personal-nc-state-lectern-1600.webp
+
+  - image: personal/a-view-with-friends.jpg
+    title: A view worth sharing
+    alt: A mountain hike photograph
+    width: 5712
+    height: 4284
+    date: "2025-06"
+    story: |
+      A mountain hike after finishing the day's lectures at Cal Poly Pomona during GSMMC 2025.
+    preview: previews/personal-a-view-with-friends-800.webp
+    preview_large: previews/personal-a-view-with-friends-1600.webp
+
+  - image: personal/celebrating-achievement.jpg
+    title: A moment to celebrate
+    alt: GSA TA award ceremony at NC State
+    width: 2543
+    height: 1695
+    date: "2026-04"
+    story: |
+      I went to the GSA ceremony for fun. To my surprise, I was one of the award recipients!
+    preview: previews/personal-celebrating-achievement-800.webp
+    preview_large: previews/personal-celebrating-achievement-1600.webp
+
+  - image: personal/best-team-presentation.jpg
+    title: Best Team Presentation
+    alt: Best Team Presentation Award photograph
+    story: |
+      At the 2026 Gene Golub SIAM Summer School.
+    date: "2026-08"
+    preview: previews/personal-best-team-presentation-800.webp
+    preview_large: previews/personal-best-team-presentation-1600.webp
+
+  - image: personal/graduation.jpg
+    title: A graduation moment
+    alt: People gathered during the graduation ceremony
+    story: |
+      During my master's graduation ceremony.
+    width: 3472
+    height: 2320
+    date: "2024-12"
+    preview: previews/personal-graduation-800.webp
+    preview_large: previews/personal-graduation-1600.webp
+
+  - image: personal/evening-in-the-city.jpg
+    title: An evening in LA
+    alt: A group standing on an illuminated city street
+    story: |
+      During a short trip to LA between GSMMC and MPI in 2025.
+    width: 4000
+    height: 6000
+    date: "2025-06"
+    preview: previews/personal-evening-in-the-city-800.webp
+    preview_large: previews/personal-evening-in-the-city-1600.webp
+
+  - image: personal/under-the-trees.jpg
+    title: Reading in the shade
+    alt: In motion beneath green trees
+    story: |
+      A random day. A random place. And a not-so-random research article I was trying to understand.
+    width: 3024
+    height: 4032
+    date: "2024-05"
+    preview: previews/personal-under-the-trees-800.webp
+    preview_large: previews/personal-under-the-trees-1600.webp
+
+  - image: personal/poster-session.jpg
+    title: Talking mathematics
+    alt: A person standing beside a research poster
+    date: "2026-04"
+    crop: "3 / 4"
+    focal: "50% 50%"
+    story: |
+      Presenting my research at the 19th Annual Graduate Student Research Symposium at NC State.
+    width: 3213
+    height: 5012
+    preview: previews/personal-poster-session-800.webp
+    preview_large: previews/personal-poster-session-1600.webp
+
+  - image: personal/alumni_dinner.jpg
+    title: An evening with NC State alums
+    alt: A small group talking around a table
+    date: "2025-09"
+
+  - image: personal/conversation-at-the-table.jpg
+    title: At a Graduate Student Association meeting
+    alt: Addressing the GSA members
+    story: |
+      Addressing the leaders of graduate student organizations at NC State.
+    width: 4480
+    height: 4480
+    date: "2026-04"
+    preview: previews/personal-conversation-at-the-table-800.webp
+    preview_large: previews/personal-conversation-at-the-table-1600.webp
+
+  - image: personal/in-the-lab.jpg
+    title: An encounter with quantum computing
+    alt: A person standing among scientific equipment
+    row: 2
+    story: |
+      Exploring the awe-inspiring Duke Quantum Center, truly one of a kind.
+    width: 3213
+    height: 5712
+    date: "2026-07"
+    
+  - image: personal/a-group-with-the-wolfpack.jpg
+    title: A Wolfpack moment
+    alt: A group posing beside a wolf mascot
+    story: |
+      With Chancellor Howell and (our own) Dean Harries during an orientation event.
+    width: 4482
+    height: 3201
+    date: "2025-08"
+    preview: previews/personal-a-group-with-the-wolfpack-800.webp
+    preview_large: previews/personal-a-group-with-the-wolfpack-1600.webp
+
+  - image: personal/nc-state-in-motion.mp4
+    title: A random walk
+    alt: A person walking beside an NC State wall
+    story: |
+      A somewhat lengthy story. In short, I am just walking.
+    width: 1920
+    height: 1080
+    date: "2024-04"
+    poster: previews/personal-nc-state-in-motion-poster.jpg
+
+  - image: personal/love-on-campus.jpg
+    title: A little (big) "LOVE"
+    alt: A person in front of large LOVE letters and a building
+    date: "2024-10"
+    story: |
+      During an unplanned, spur-of-the-moment trip to Natural Bridge State Park.
+    width: 4032
+    height: 3024
+    preview: previews/personal-love-on-campus-800.webp
+    preview_large: previews/personal-love-on-campus-1600.webp
+
+  - image: personal/lecture-hall-group.jpg
+    title: My first meeting as VP of Academic Affairs
+    alt: A selfie in a lecture hall with an audience
+    date: "2025-08"
+    width: 4032
+    height: 2880
+    preview: previews/personal-lecture-hall-group-800.webp
+    preview_large: previews/personal-lecture-hall-group-1600.webp
+
+  - image: personal/research-presentation.jpg
+    title: At the lectern
+    alt: A presentation in a lecture hall
+    width: 960
+    height: 1280
+    date: "2025-11"
+    preview: previews/personal-research-presentation-800.webp
+
+  - image: personal/conference-group.jpg
+    span: 2
+    row: 2
+    align: left
+    title: Together for mathematics
+    date: "2026-02"
+    story: |
+      During a conference at ICERM, Brown University.
+    alt: A large group gathered in a lecture hall
+
+  - image: personal/poster-presentation-2023.jpg
+    title: Exploring research posters
+    alt: A person beside a research poster in a large hall
+    width: 2928
+    height: 3904
+    date: "2023-11"
+    preview: previews/personal-poster-presentation-2023-800.webp
+    preview_large: previews/personal-poster-presentation-2023-1600.webp
+
+  - image: personal/outdoor-gathering.jpg
+    title: At MPI 2025
+    alt: A group gathered on outdoor steps with a person taking a selfie
+    width: 4032
+    height: 3024
+    date: "2025-06"
+    preview: previews/personal-outdoor-gathering-800.webp
+    preview_large: previews/personal-outdoor-gathering-1600.webp
+
+  - image: personal/around-the-table.jpg
+    span: 2
+    title: Dinner during a conference at Brown
+    alt: A group sharing a meal around a table
+    width: 5712
+    height: 3213
+    date: "2026-02"
+    preview: previews/personal-around-the-table-800.webp
+    preview_large: previews/personal-around-the-table-1600.webp
+
+  - image: personal/night-ride.jpg
+    title: The bicycle gang
+    alt: A smiling person taking a selfie with a group of cyclists at night
+    story: |
+      At NIT Trichy — one of those days when we would all just go out cycling after dinner.
+    width: 4608
+    height: 3456
+    date: "2021-11"
+    preview: previews/personal-night-ride-800.webp
+    preview_large: previews/personal-night-ride-1600.webp
+
+  - image: personal/racing-simulator.jpg
+    title: Behind the wheel
+    alt: A person seated at a racing simulator
+    story: |
+      A demo by my friend Abhinav of how experiments are conducted for autonomous vehicles.
+    width: 5712
+    height: 4284
+    date: "2025-05"
+    preview: previews/personal-racing-simulator-800.webp
+    preview_large: previews/personal-racing-simulator-1600.webp
+
+  - image: personal/a-flower-in-the-night.jpg
+    title: Light in the dark
+    alt: A person holding a red flower beside a lantern at night
+    width: 3024
+    height: 4032
+    date: "2023-12"
+    preview: previews/personal-a-flower-in-the-night-800.webp
+    preview_large: previews/personal-a-flower-in-the-night-1600.webp
+
+  - image: personal/silhouette.jpg
+    title: A play of shadows
+    alt: Silhouette of a person with a raised hand
+    story: |
+      I used to go to the terrace to read at night at NIT Trichy. That day, I just thought I'd embrace the moon.
+    width: 3456
+    height: 4608
+    date: "2021-12"
+    preview: previews/personal-silhouette-800.webp
+    preview_large: previews/personal-silhouette-1600.webp
+
+  - image: personal/a-break-at-the-desk.jpg
+    title: A moment at the desk
+    alt: A person sitting at a desk beside a laptop
+    date: "2024-03"
+    story: |
+      One of those late-night work moments.
+    width: 4284
+    height: 5712
+    preview: previews/personal-a-break-at-the-desk-800.webp
+    preview_large: previews/personal-a-break-at-the-desk-1600.webp
+
+  - image: personal/classroom-group-2021.jpg
+    span: 2
+    align: right
+    title: A classroom tale
+    alt: A group photograph in a classroom
+    story: |
+      The day Mini Shaji Thomas, the director of NIT Trichy, paid us a surprise visit in class.
+    width: 1600
+    height: 721
+    date: "2021-11"
+    preview: previews/personal-classroom-group-2021-800.webp
+
+  - image: personal/a-moment-in-2019.jpg
+    title: At IIT Bombay
+    alt: A person standing beside a conference table and institutional banner
+    width: 3456
+    height: 4608
+    date: "2019-05"
+    preview: previews/personal-a-moment-in-2019-800.webp
+    preview_large: previews/personal-a-moment-in-2019-1600.webp
+
+  - image: personal/school-group-2014.jpg
+    title: School memories
+    alt: A group photograph on steps
+    story: |
+      No comment. Just find me!
+    width: 1600
+    height: 1200
+    date: "2014-12"
+    preview: previews/personal-school-group-2014-800.webp

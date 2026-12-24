@@ -1,0 +1,51 @@
+{{/* Title links, author limits and author highlighting come from Publications. */}}
+{{ $settings := (site.GetPage "/publications").Params }}
+{{ $primary := or .article .doi .url .arxiv .report .pdf }}
+{{ $title := .title }}
+<div class="publication-title">{{ if and $settings.link_title $primary }}<a href="{{ $primary }}" target="_blank" rel="noopener noreferrer">{{ $title }}</a>{{ else }}{{ $title }}{{ end }}
+</div>
+{{ with .authors }}
+  {{ $authors := . }}
+  {{ $names := split $authors ", " }}
+  {{ $limit := 5 }}
+  {{ if isset $settings "max_authors" }}
+    {{ $limit = int $settings.max_authors }}
+  {{ end }}
+  {{ $show := int ($settings.preview_authors | default 2) }}
+  {{ $full := $authors }}
+  {{ with $settings.highlight_author }}
+    {{ if not (in $full (printf "*%s*" .)) }}
+      {{ $full = replace $full . (printf "**%s**" .) }}
+    {{ end }}
+  {{ end }}
+  <div class="publication-authors">{{ if and (gt $limit 0) (gt (len $names) $limit) }}{{ $short := delimit (first $show $names) ", " }}{{ with $settings.highlight_author }}{{ $short = replace $short . (printf "**%s**" .) }}{{ end }}
+      <details class="publication-author-details">
+        <summary>{{ $short | markdownify }}, et al.<span class="sr-only" data-pagefind-ignore="all"> — show all authors</span>
+        </summary>
+        <div>{{ $full | markdownify }}
+        </div>
+      </details>
+    {{ else }}{{ $full | markdownify }}{{ end }}
+  </div>
+{{ end }}
+{{ with .venue }}<div class="publication-venue">{{ . | markdownify }}</div>{{ end }}
+{{ $article := or .article .doi .url }}
+{{ if and $article (or (eq $article .arxiv) (eq $article .pdf)) }}
+  {{ $article = "" }}
+{{ end }}
+{{ $actions := slice (dict "label" "Article" "url" $article) (dict "label" "arXiv" "url" .arxiv) (dict "label" "Report" "url" .report) (dict "label" "PDF" "url" .pdf) }}
+{{ $seen := slice }}
+<div class="publication-actions">
+  {{ range $actions }}{{ if and .url (not (in $seen .url)) }}{{ $seen = $seen | append .url }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}{{ end }}
+  {{ with .bibtex }}<button data-pagefind-ignore="all" type="button" class="pub-toggle" aria-expanded="false" data-publication-panel="citation">Cite</button>{{ end }}
+  {{ with .abstract }}<button data-pagefind-ignore="all" type="button" class="pub-toggle" aria-expanded="false" data-publication-panel="abstract">Abstract</button>{{ end }}
+  {{ with .code }}<a class="publication-code" href="{{ . }}" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>{{ end }}
+</div>
+{{ with .bibtex }}
+  <div class="publication-panel" data-panel="citation" hidden data-pagefind-ignore="all"><pre><code>{{ . }}</code></pre><button data-pagefind-ignore="all" class="publication-copy" type="button">Copy BibTeX</button><span class="copy-status" role="status"></span>
+  </div>
+{{ end }}
+{{ with .abstract }}
+  <div class="publication-panel prose max-w-none" data-panel="abstract" hidden>{{ . | markdownify }}
+  </div>
+{{ end }}

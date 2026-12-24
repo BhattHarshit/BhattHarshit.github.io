@@ -1,0 +1,415 @@
+# q-01: author, text and source. r-01: use the site owner as author for reflections.
+# Optional: work, context, story, featured (carousel priority), weight (lower first).
+# Quotations
+
+- id: q-01
+  author: Arthur Conan Doyle
+  text: It is a capital mistake to theorize before you have all the evidence. It biases the judgment.
+  work: A Study in Scarlet (1887), part I, chapter III
+  source: https://www.gutenberg.org/files/244/244-h/244-h.htm
+  context: Holmes warns against forming a theory before examining the evidence.
+  featured: true
+
+- id: q-02
+  author: Isaac Newton
+  text: If I have seen further, it is by standing on the shoulders of giants.
+  work: Letter to Robert Hooke, 5 February 1675/76
+  source: https://www.aip.org/library/before-newton
+  context: In correspondence about optics with Hooke, Newton used this phrase. The displayed wording modernizes
+    the manuscript’s spelling.
+
+- id: q-03
+  author: Ralph Waldo Emerson
+  text: Nothing great was ever achieved without enthusiasm.
+  work: 'Circles, Essays: First Series (1841)'
+  source: https://www.gutenberg.org/files/2944/2944-h/2944-h.htm
+  context: Emerson considers the capacity to move beyond established limits.
+  featured: true
+
+- id: q-04
+  author: Booker T. Washington
+  text: Assistance given to the weak makes the one who gives it strong.
+  work: Up from Slavery (1901), chapter XI
+  source: https://etc.usf.edu/lit2go/92/up-from-slavery/1618/chapter-11-making-their-beds-before-they-could-lie-on-them/
+  context: Washington recalls learning this lesson from General Samuel C. Armstrong during his visit to
+    Tuskegee.
+  featured: true
+
+- id: q-05
+  author: George Eliot
+  text: Our deeds determine us, as much as we determine our deeds.
+  work: Adam Bede (1859), vol. II
+  source: https://en.wikisource.org/wiki/Page:Eliot_-_Adam_Bede,_vol._II,_1859.djvu/282
+  context: The narrator reflects on the interplay between action and character.
+  featured: true
+
+- id: q-06
+  author: Emily Brontë
+  text: Treachery and violence are spears pointed at both ends; they wound those who resort to them worse
+    than their enemies.
+  work: Wuthering Heights (1847), chapter XVII
+  source: https://www.owleyes.org/text/wuthering-heights/read/chapter-xvii
+  context: Nelly Dean cautions against retaliation.
+  featured: true
+
+- id: q-07
+  author: G. K. Chesterton
+  text: The most incredible thing about miracles is that they happen.
+  work: The Innocence of Father Brown (1911), “The Blue Cross”
+  source: https://www.gutenberg.org/cache/epub/204/pg204-images.html
+  context: The narrator reflects on remarkable coincidences before Valentin follows a series of clues.
+  featured: true
+
+- id: q-08
+  author: William Makepeace Thackeray
+  text: It is best to love wisely, no doubt; but to love foolishly is better than not to be able to love
+    at all.
+  work: The History of Pendennis (1848–50)
+  source: https://www.gutenberg.org/files/7265/7265-h/7265-h
+  context: The narrator reflects on love and judgment.
+
+- id: q-09
+  author: William Shakespeare
+  text: Better three hours too soon than a minute too late.
+  work: The Merry Wives of Windsor, act II, scene 2
+  source: https://www.folger.edu/explore/shakespeares-works/the-merry-wives-of-windsor/read/2/2/
+  context: Spoken by Ford as he plans to arrive before Falstaff.
+  featured: true
+
+- id: q-10
+  author: George Eliot
+  text: Failure after long perseverance is much grander than never to have a striving good enough to be
+    called a failure.
+  work: Middlemarch (1871–72), book II, chapter XXII
+  source: https://georgeeliotarchive.github.io/ai_summary_chen/middlemarch/BOOK%20II/CHAPTER_XXII/
+  context: Dorothea defends Casaubon’s long intellectual effort even if it fails.
+  featured: true
+
+- id: q-11
+  author: Oscar Wilde
+  text: Sooner or later we have all to pay for what we do.
+  work: An Ideal Husband (1895)
+  source: https://www.gutenberg.org/files/885/885-h/885-h.htm
+  context: Mrs. Cheveley confronts Sir Robert Chiltern with the consequences of his past.
+  featured: true
+
+- id: q-12
+  author: W. Somerset Maugham
+  text: You will hear people say that poverty is the best spur to the artist. They have never felt the
+    iron of it in their flesh. They do not know how mean it makes you. It exposes you to endless humiliation,
+    it cuts your wings, it eats into your soul like a cancer.
+  work: Of Human Bondage (1915), chapter LI
+  source: https://en.wikisource.org/wiki/Page:Maugham_-_Of_Human_Bondage,_1915.djvu/273
+  context: The painter Foinet warns Philip against romanticizing poverty.
+
+- id: q-13
+  author: Ralph Waldo Emerson
+  text: Trust men and they will be true to you; treat them greatly and they will show themselves great.
+  work: 'Prudence, Essays: First Series (1841)'
+  source: https://www.gutenberg.org/cache/epub/2944/pg2944-images.html
+  context: On trust in dealings with others.
+
+- id: q-14
+  author: Fyodor Dostoyevsky
+  text: A fool with a heart and no brains is just as unhappy as a fool with brains and no heart.
+  work: The Idiot (1868–69), Eva Martin translation
+  source: https://www.gutenberg.org/files/2638/2638-h/2638-h.htm?hs_article_title=The+Idiot
+  context: Mrs. Epanchin speaks to her daughters about the importance of both heart and intelligence.
+  featured: true
+
+- id: q-15
+  author: Bram Stoker
+  text: It is a strange world, a sad world, a world full of miseries, and woes, and troubles; and yet
+    when King Laugh come he make them all dance to the tune he play.
+  work: Dracula (1897), chapter XIII
+  source: https://www.gutenberg.org/cache/epub/45839/pg45839-images.html
+  context: Van Helsing speaks to Dr. Seward about the strange coexistence of grief and laughter.
+
+- id: q-16
+  author: Ambrose Bierce
+  text: Acknowledgement of one another's faults is the highest duty imposed by our love of truth.
+  work: The Devil’s Dictionary (1911), “Acknowledge”
+  source: https://www.gutenberg.org/files/972/972-h/972-h.htm
+  context: A satirical definition about our eagerness to confess other people’s faults.
+  featured: true
+
+- id: q-17
+  author: Francis Bacon
+  text: Boldness is ever blind; for it seeth not dangers and inconveniences.
+  work: Essays, “Of Boldness” (1625)
+  source: https://en.wikisource.org/wiki/The_Essays_of_Francis_Bacon/XII_Of_Boldness
+  context: Bacon distinguishes boldness in action from judgment in deliberation.
+
+- id: q-18
+  author: Homer
+  text: victory is ever fickle
+  work: Iliad, book VI, Samuel Butler translation
+  source: https://classics.mit.edu/Homer/iliad.6.vi.html
+  context: Paris speaks to Hector about returning to battle.
+  featured: true
+
+- id: q-19
+  author: Ralph Waldo Emerson
+  text: Rings and other jewels are not gifts, but apologies for gifts. The only gift is a portion of thyself.
+  work: 'Gifts, Essays: Second Series (1844)'
+  source: https://www.gutenberg.org/files/16643/16643-h/16643-h.htm
+  context: Emerson distinguishes a personal gift from a mere purchase.
+
+- id: q-20
+  author: Oscar Wilde
+  text: Hard work is simply the refuge of people who have nothing whatever to do.
+  work: The Happy Prince and Other Tales (1888), “The Remarkable Rocket”
+  source: https://www.gutenberg.org/cache/epub/902/pg902-images.html
+  context: Spoken by the boastful Rocket; the line is ironic.
+
+- id: q-21
+  author: Ralph Waldo Emerson
+  text: There is a time in every man’s education when he arrives at the conviction that envy is ignorance;
+    that imitation is suicide
+  work: 'Self-Reliance, Essays: First Series (1841)'
+  source: https://www.gutenberg.org/files/2944/2944-h/2944-h.htm
+  context: The opening argument for self-reliance.
+
+- id: q-22
+  author: Jerome K. Jerome
+  text: Being poor is a mere trifle. It is being known to be poor that is the sting.
+  work: Idle Thoughts of an Idle Fellow (1886)
+  source: https://www.gutenberg.org/cache/epub/849/pg849-images.html
+  context: A humorous reflection on the social stigma of poverty.
+
+- id: q-23
+  author: Booker T. Washington
+  text: Oppression of the unfortunate makes one weak.
+  work: Up from Slavery (1901), chapter XI
+  source: https://avalon.law.yale.edu/19th_century/booker_01.asp
+  context: From the same reflection on service and oppression as the passage on helping the weak.
+
+- id: q-24
+  author: Jerome K. Jerome
+  text: A good man is a man who is good to us, and a bad man is a man who doesn't do what we want him
+    to.
+  work: Idle Thoughts of an Idle Fellow (1886)
+  source: https://en.wikisource.org/wiki/Page:The_Idle_Thoughts_of_an_Idle_Fellow,_a_Book_for_an_Idle_Holiday_-_Jerome_(1886).djvu/37
+  context: A satirical observation about self-interest in moral judgment.
+  featured: true
+
+- id: q-25
+  author: Francis Bacon
+  text: Nuptial love maketh mankind; friendly love perfecteth it; but wanton love corrupteth, and embaseth
+    it.
+  work: Essays, “Of Love” (1625)
+  source: https://www.gutenberg.org/cache/epub/575/pg575-images.html
+  context: A distinction between different forms of love.
+
+- id: q-26
+  author: Paramahansa Yogananda
+  text: Faith in God can produce any miracle except one—passing an examination without study.
+  work: Autobiography of a Yogi (1946), chapter X
+  source: https://lightbrary.yoga.org/b/autobiography-of-a-yogi-1946/10/
+  context: Yogananda recalls reading this in a book by an unnamed writer before meeting Sri Yukteswar.
+
+- id: q-27
+  author: Rudyard Kipling
+  text: 'Our England is a garden, and such gardens are not made
+
+    By singing: “Oh, how beautiful!” and sitting in the shade'
+  work: The Glory of the Garden (1911)
+  source: https://en.wikisource.org/wiki/Page:Rudyard_Kipling%27s_verse_-_Inclusive_Edition_1885-1918.djvu/788
+  context: The garden is a metaphor for the work required to sustain a community.
+
+- id: q-28
+  author: John F. Kennedy
+  text: Ask not what your country can do for you - ask what you can do for your country.
+  work: Inaugural address, 20 January 1961
+  source: https://www.jfklibrary.org/sites/default/files/2018-06/Ask_not_what_your_country_can_do_for_you.pdf?odc=20180615155541-0400#page=1
+  context: Kennedy called on Americans to serve the public good during his inauguration in Washington,
+    D.C.
+
+- id: q-29
+  author: Nathaniel Hawthorne
+  text: What other dungeon is so dark as one's own heart! What jailer so inexorable as one's self!
+  work: The House of the Seven Gables (1851), chapter XV
+  source: https://www.cyberlibrary.org/en/books/the-house-of-the-seven-gables-77/chapters/15/
+  context: A reflection on the prison of one’s own conscience.
+  featured: true
+  
+
+- id: q-30
+  author: Bertrand Russell
+  text: Fear is the main source of superstition, and one of the main sources of cruelty. To conquer fear
+    is the beginning of wisdom.
+  work: An Outline of Intellectual Rubbish (1943; collected in Unpopular Essays, 1950)
+  source: https://panarchy.org/russell/rubbish.1943.html
+  context: Russell considers the relation between fear, superstition and cruelty.
+
+- id: q-31
+  author: Henry James
+  text: Experience is never limited, and it is never complete; it is an immense sensibility, a kind of
+    huge spider-web, of the finest silken threads, suspended in the chamber of consciousness and catching
+    every air-borne particle in its tissue.
+  work: The Art of Fiction (1884)
+  source: https://people.bu.edu/rcarney/newsevents/hj1.shtml
+  context: James argues that a writer’s experience extends beyond direct encounters.
+
+- id: q-32
+  author: Christopher Marlowe
+  text: Virtue is the fount whence honour springs.
+  work: Tamburlaine the Great, part I, act IV, scene 4
+  source: https://files.libertyfund.org/files/1687/Marlowe_1319.01_EBk_v6.0.pdf#page=120
+  context: A line in verse on virtue and honor.
+
+- id: q-33
+  author: Sun Tzu
+  text: Hence to fight and conquer in all your battles is not supreme excellence; supreme excellence consists
+    in breaking the enemy’s resistance without fighting.
+  work: The Art of War, chapter III, Lionel Giles translation (1910)
+  source: https://www.gutenberg.org/cache/epub/17405/pg17405-images.html
+  context: The passage favors achieving an objective without battle.
+
+- id: q-34
+  author: John F. Kennedy
+  text: Liberty without learning is always in peril; and learning without liberty is always in vain.
+  work: Vanderbilt University convocation, Nashville, 18 May 1963
+  source: https://www.jfkthelastspeech.org/selected-speeches/
+  context: Kennedy spoke on the interdependence of liberty and education at the university’s 90th anniversary.
+  featured: true
+
+- id: q-35
+  author: Joseph Conrad
+  text: You shall judge of a man by his foes as well as by his friends.
+  work: Lord Jim (1900)
+  source: https://www.gutenberg.org/cache/epub/5658/pg5658-images.html
+  context: The narrator reflects on Jim’s adversary.
+
+- id: q-36
+  author: Oscar Wilde
+  text: A man who knows the price of everything and the value of nothing.
+  work: Lady Windermere’s Fan (1892), act III
+  source: https://www.gutenberg.org/files/790/790-h/790-h
+  context: Lord Darlington answers Cecil Graham’s question, “What is a cynic?”
+
+- id: q-37
+  author: George Eliot
+  text: I desire no future that will break the ties of the past.
+  work: The Mill on the Floss (1860), book VI, chapter X
+  source: https://literature.org/authors/eliot-george/the-mill-on-the-floss/part-06-chapter-10
+  context: Maggie speaks to Philip of the enduring claims of the past.
+
+- id: q-38
+  author: Aristotle
+  text: Friends are an aid to the young, to guard them from error; to the elderly, to tend them, and to
+    supplement their failing powers of action; to those in the prime of life, to assist them in noble
+    deeds
+  work: Nicomachean Ethics, book VIII, H. Rackham translation
+  source: https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0086.tlg010.perseus-eng2%3A8/
+  context: Aristotle explains the role of friendship at different stages of life.
+
+- id: q-39
+  author: Mary Wollstonecraft
+  text: It may be confidently asserted that no man chooses evil, because it is evil; he only mistakes
+    it for happiness, the good he seeks.
+  work: A Vindication of the Rights of Men (1790)
+  source: https://www.gutenberg.org/files/62757/62757-h/62757-h.htm
+  context: Wollstonecraft wrote this in reply to Edmund Burke.
+
+- id: q-40
+  author: Louisa May Alcott
+  text: It takes people a long time to learn the difference between talent and genius, especially ambitious
+    young men and women.
+  work: Little Women (1868–69), chapter XXVI, “Artistic Attempts”
+  source: https://classics.37signals.com/11/little-women/214/chapter-twenty-six-artistic-attempts
+  context: Amy experiments with art and learns the difference between enthusiasm and talent.
+
+- id: q-41
+  author: Jane Austen
+  text: One man's ways may be as good as another's, but we all like our own best.
+  work: Persuasion (1818), chapter XIII
+  source: https://www.janeausten.org/persuasion/chapter-13.php
+  context: Admiral Croft speaks about differing preferences.
+  
+
+- id: q-42
+  author: Francis Bacon
+  text: Anger makes dull men witty, but it keeps them poor.
+  work: Apophthegms, no. 5
+  source: https://en.wikisource.org/wiki/The_Works_of_Francis_Bacon/Volume_1/Apophthegms
+  context: The comment follows an anecdote about Sir Edward and Queen Elizabeth I.
+
+- id: q-43
+  author: Daniel Defoe
+  text: Necessity makes an honest man a knave.
+  work: Serious Reflections (1720), quoted in William Minto, Daniel Defoe
+  source: https://www.gutenberg.org/cache/epub/14892/pg14892-images.html
+  context: The passage considers the pressure of poverty on moral conduct.
+
+- id: q-44
+  author: Jonathan Swift
+  text: How is it possible to expect that mankind will take advice when they will not so much as take
+    warning.
+  work: Thoughts on Various Subjects
+  source: https://en.wikisource.org/wiki/The_Works_of_the_Rev._Jonathan_Swift/Volume_5/Thoughts_on_Various_Subjects
+  context: A concise observation on the reluctance to heed advice.
+
+- id: q-45
+  author: Daniel Defoe
+  text: The soul is placed in the body like a rough diamond, and must be polished, or the lustre of it
+    will never appear.
+  work: An Essay Upon Projects (1697), “An Academy for Women”
+  source: https://www.gutenberg.org/cache/epub/4087/pg4087-images.html
+  context: Defoe argues for education for women.
+  featured: true
+
+- id: q-46
+  author: Aristotle
+  text: 'Thus all the actions of men must necessarily be referred to seven causes: chance, nature, compulsion, habit, reason, anger, and desire.'
+  work: Rhetoric, Book I, Chapter 10, Section 8 (1369a), translated by John Henry Freese
+  source: 'https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0086.tlg038.perseus-eng2:1.10/'
+  context: Aristotle examines the causes of human action in his discussion of injustice and its motives.
+
+- id: q-47
+  author: William Arthur Ward
+  text: Judge each day not by the harvest you reap but by the seeds you plant.
+  work: Pertinent Proverbs, Fort Worth Star-Telegram (May 26, 1967), p. 4-D
+  source: 'https://quoteinvestigator.com/2021/06/23/seeds/'
+  context: Documented as early as 1963 and frequently misattributed to Robert Louis Stevenson.
+
+- id: q-48
+  author: Sophocles
+  text: Man's worst ill is stubbornness of heart.
+  work: Antigone (c. 441 BCE), translated by E. H. Plumptre
+  source: 'https://monadnock.net/sophocles/antigone.html'
+  context: Spoken by the Messenger after recounting the deaths of Antigone and Haemon, revealing the tragic consequences of Creon's obstinacy.
+
+- id: q-49
+  author: John Milton
+  text: A good principle not rightly understood may prove as hurtful as a bad.
+  work: Eikonoklastes (1649), Chapter IX
+  source: 'https://milton.host.dartmouth.edu/reading_room/eikonoklastes/text.shtml'
+  context: In his response to Eikon Basilike, Milton challenges the claim that Charles I's suffering arose from his fear of God.
+
+- id: q-50
+  author: John Quincy Adams
+  text: Courage and perseverance have a magical talisman, before which difficulties disappear and obstacles vanish into air.
+  work: An Oration, Delivered at Plymouth (December 22, 1802), p. 13
+  source: 'https://www.emersonkent.com/images/pdfs/john_quincy_adams_plymouth_oration.pdf#page=19'
+  context: Delivered on the anniversary of the Pilgrims' landing at Plymouth, reflecting on their courage and perseverance in the face of adversity.
+
+- id: q-51
+  author: Friedrich Nietzsche
+  text: What does not kill me makes me stronger.
+  context: During one of Professor Ilse C. F. Ipsen's lectures, we were discussing the difficulty of solving a particular problem when she remarked, “Whatever doesn't kill you makes you stronger.” It has stayed with me ever since.
+
+# Personal reflections
+
+# - id: r-01
+#   author: Harshit Bhatt
+#   text: Don't 'want' anything until you get what you want.
+
+- id: r-02
+  author: Harshit Bhatt
+  text: Everything is illusion, and illusions are ephemeral.
+  featured: true
+
+- id: r-03
+  author: Harshit Bhatt
+  text: Never forget who you were, who you are, and who you want to be.

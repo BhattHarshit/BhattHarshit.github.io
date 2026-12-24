@@ -1,0 +1,16 @@
+{{/* The same search panel serves Hugo preview, Pagefind and the fallback index. */}}
+<dialog id="site-search" class="site-search-dialog" aria-label="Search website"
+        data-pagefind-ignore="all" data-fallback-url="{{ "index.json" | relURL }}"
+        data-prefer-pagefind="{{ and (not hugo.IsServer) (ne hugo.Environment "development") }}"
+        data-index-url="{{ "pagefind/pagefind.js" | relURL }}">
+  <div class="site-search-top">
+    <button type="button" data-close-search aria-label="Close search">×</button>
+  </div>
+  <div id="site-search-ui">
+    <input class="local-search-input" type="search" aria-label="Search website" placeholder="Search website…"
+           autocomplete="off" spellcheck="false" aria-controls="search-results" autofocus>
+    <p class="site-search-status" role="status"></p>
+    <div id="search-results" class="local-search-results"></div>
+    <button type="button" class="search-more" hidden>Show more</button>
+  </div>
+</dialog>

@@ -1,0 +1,62 @@
+{{/* Prefer supplied previews. Generate missing JPEG and PNG sizes on demand. */}}
+{{ $page := .page }}{{ $entry := .photo }}{{ $meta := $entry.meta }}
+{{ $ext := lower (path.Ext $entry.name) }}{{ $video := in (slice ".mp4" ".webm" ".m4v") $ext }}
+{{ $r := $entry.resource }}
+{{ $url := $r.RelPermalink }}{{ $src := $url }}{{ $poster := "" }}{{ $still := "" }}
+{{ $width := $meta.width | default 0 }}{{ $height := $meta.height | default 0 }}{{ $sources := slice }}
+{{ if in (slice ".jpg" ".jpeg" ".png" ".gif" ".webp") $ext }}{{ $width = $r.Width }}{{ $height = $r.Height }}{{ end }}
+{{ if not $video }}
+  {{ if and (eq $ext ".gif") (not $meta.still) }}
+    {{ $frameWidth := $width }}
+    {{ if gt $frameWidth 800 }}
+      {{ $frameWidth = 800 }}
+    {{ end }}
+    {{ $frame := $r.Resize (printf "%dx jpg q90" $frameWidth) }}
+    {{ $still = $frame.RelPermalink }}
+  {{ end }}
+  {{ $previews := slice }}
+  {{ with $meta.preview }}
+    {{ with $page.Resources.GetMatch . }}
+      {{ $previews = $previews | append . }}
+      {{ $src = .RelPermalink }}
+    {{ end }}
+  {{ end }}
+  {{ with $meta.preview_large }}
+    {{ with $page.Resources.GetMatch . }}
+      {{ $previews = $previews | append . }}
+    {{ end }}
+  {{ end }}
+
+  {{ if and (not $previews) (in (slice ".jpg" ".jpeg" ".png") $ext) }}
+    {{ range slice 800 1600 }}
+      {{ if lt . $width }}
+        {{ $res := $r.Resize (printf "%dx webp q90" .) }}
+        {{ $previews = $previews | append $res }}
+        {{ if eq . 800 }}
+          {{ $src = $res.RelPermalink }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ range $previews }}
+    {{ if lt .Width $width }}
+      {{ $sources = $sources | append (printf "%s %dw" .RelPermalink .Width) }}
+    {{ end }}
+  {{ end }}
+  {{ if $previews }}{{ $sources = $sources | append (printf "%s %dw" $url $width) }}{{ end }}
+{{ else }}
+  {{ with $meta.preview }}{{ with $page.Resources.GetMatch . }}{{ $src = .RelPermalink }}{{ end }}{{ end }}
+{{ end }}
+{{ with $meta.poster }}
+  {{ $poster = . | relURL }}
+  {{ with $page.Resources.GetMatch . }}
+    {{ $poster = .RelPermalink }}
+  {{ end }}
+{{ end }}
+{{ with $meta.still }}
+  {{ $still = . | relURL }}
+  {{ with $page.Resources.GetMatch . }}
+    {{ $still = .RelPermalink }}
+  {{ end }}
+{{ end }}
+{{ return (dict "url" $url "src" $src "poster" $poster "still" $still "width" $width "height" $height "srcset" (delimit $sources ", ") "video" $video "gif" (eq $ext ".gif") "alt" (or $meta.alt $meta.title (printf "Photograph: %s" $entry.name))) }}

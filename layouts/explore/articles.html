@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{/* Show the archive when article count exceeds preview_limit. */}}
+
+{{ $articleState := partial "explore/article-list.html" . }}
+{{ if $articleState.hasMore }}
+  <section class="max-w-5xl mx-auto px-6 py-5 article-archive">
+    <h1 class="text-4xl font-bold mb-4">{{ .Title }}</h1><a class="site-back" href="{{ "explore/" | relURL }}">← Back to Explore</a>
+    {{ with .Content }}<div class="prose max-w-none">{{ . }}</div>{{ end }}
+    {{ with $articleState.pages }}
+      <ul class="article-index-list">{{ range . }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if not .Date.IsZero }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>{{ end }}{{ with .Params.description }}
+              <p>{{ . }}</p>
+            {{ end }}</li>
+        {{ end }}
+      </ul>
+    {{ else }}
+      <p class="text-gray-500">No articles yet.</p>
+    {{ end }}
+  </section>
+
+{{ else }}
+  <section class="max-w-5xl mx-auto px-6 py-5" data-pagefind-ignore="all">
+    <p><a class="site-back" href="{{ "explore/" | relURL }}#articles">← Back to Explore</a></p>
+  </section>
+{{ end }}
+
+{{ end }}

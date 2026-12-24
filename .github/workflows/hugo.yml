@@ -1,70 +1,52 @@
-name: Deploy Hugo site to GitHub Pages
-
+# Validate pull requests and deploy the hugo-source branch.
+name: GitHub Pages
 on:
   push:
-    branches:
-      - hugo-source # Trigger on pushes to the hugo-source branch
-
-  # Allows you to run this workflow manually from the Actions tab
+    branches: [hugo-source]
+  pull_request:
+    branches: [hugo-source]
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow one concurrent deployment
 concurrency:
-  group: "pages"
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  # Build job
   build:
     runs-on: ubuntu-latest
-    env:
-      HUGO_VERSION: '0.125.7' # Check Hugo's latest version (or specific version you use)
-      # NODE_VERSION: '20'     # Node.js is not needed if TailwindCSS is pre-compiled and committed
     steps:
-      - name: Checkout your Hugo source code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          submodules: true # Fetch Hugo themes (if you use git submodules)
-          fetch-depth: 0   # Fetch all history for auto-merge conflicts
-
-      # --- REMOVED / COMMENTED OUT NODE.JS AND NPM INSTALL STEPS ---
-      # If you pre-compile TailwindCSS and commit styles.css to static/css/,
-      # you do NOT need these steps in the GitHub Action.
-      # - name: Set up Node.js
-      #   uses: actions/setup-node@v4
-      #   with:
-      #     node-version: ${{ env.NODE_VERSION }}
-
-      # - name: Install dependencies (for TailwindCSS)
-      #   run: npm install # This command fails if no package.json is present
-
-      - name: Set up Hugo
-        uses: peaceiris/actions-hugo@v3
+          node-version: 22
+      - uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: ${{ env.HUGO_VERSION }}
-          extended: true # Essential for PostCSS processing (even if not used, doesn't hurt)
-
-      - name: Build Hugo site
-        run: hugo --minify --baseURL "https://BhattHarshit.github.io/" # IMPORTANT: Set your exact base URL here!
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+          hugo-version: '0.145.0'
+          extended: true
+      - run: npm ci
+      - run: python3 -m unittest discover -s scripts/tests
+      - run: npm run build
+      - name: Check browser interactions
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+          npm run check:browser
+      - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./public # Path to your built Hugo site
+          path: public
 
-  # Deployment job
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/hugo-source'
+    needs: build
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

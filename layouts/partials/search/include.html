@@ -1,0 +1,8 @@
+{{/* A card that only links elsewhere is searchable on the tools page. */}}
+{{- $include := and (in (slice "home" "page" "section") .Kind) (ne .Params.search false) -}}
+{{- if and .Params.external_url (not (strings.TrimSpace .RawContent)) }}{{ $include = false }}{{ end -}}
+{{- if eq .Layout "articles" }}
+  {{- $articles := partial "explore/article-list.html" . -}}
+  {{- $include = and $include $articles.hasMore -}}
+{{- end -}}
+{{- return $include -}}

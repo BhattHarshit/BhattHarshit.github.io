@@ -1,0 +1,4 @@
+{{/* Set issoEndpoint and enable comments on individual pages. */}}
+{{ if and .Params.comments site.Params.comments.issoendpoint }}
+<section class="article-comments" data-pagefind-ignore="all"><h2 class="text-2xl font-semibold mb-4">Comments</h2><section id="isso-thread" data-isso-id="{{ .RelPermalink }}"></section><script defer data-isso="{{ site.Params.comments.issoendpoint }}" src="{{ strings.TrimSuffix "/" site.Params.comments.issoendpoint }}/js/embed.min.js"></script></section>
+{{ end }}

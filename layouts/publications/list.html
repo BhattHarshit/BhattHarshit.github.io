@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{/* List style, numbering and software visibility come from the section settings. */}}
+
+{{ $publications := site.GetPage "/publications" }}
+{{ $d := $publications.Resources.Get "records.yaml" | transform.Unmarshal }}
+<section class="max-w-5xl mx-auto px-6 py-5 publication-archive">
+  <h1 class="primary-page-heading text-4xl font-bold text-gray-900 mb-4">{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose max-w-none">{{ . }}</div>{{ end }}
+  {{ $cfg := $publications.Params }}
+  {{ $groups := slice (dict "id" "preprints" "label" "Preprints" "items" $d.preprints) (dict "id" "articles" "label" "Peer-Reviewed Articles" "items" $d.publications) (dict "id" "reports" "label" "Research Reports and Technical Contributions" "items" $d.reports) }}
+  {{ $total := add (len ($d.preprints | default (slice))) (len ($d.publications | default (slice))) (len ($d.reports | default (slice))) }}
+  {{ $number := $total }}{{ if eq $cfg.numbering "ascending" }}{{ $number = 1 }}{{ end }}
+  {{ range $groups }}{{ $group := . }}{{ with .items }}
+      <section class="publication-group"><h2 id="{{ $group.id }}">{{ $group.label }}</h2>
+        {{ if eq $cfg.list_style "numbered" }}<ol class="publication-list numbered" {{ if ne $cfg.numbering "ascending" }}reversed{{ end }} start="{{ $number }}">{{ else }}
+          <ul class="publication-list {{ if eq $cfg.list_style "plain" }}plain{{ else }}bullet{{ end }}">{{ end }}
+          {{ range . }}
+            <li{{ with .id }} id="{{ . }}"{{ end }}>{{ partial "publications/item.html" . }}</li>
+            {{ if eq $cfg.numbering "ascending" }}{{ $number = add $number 1 }}{{ else }}{{ $number = sub $number 1 }}{{ end }}{{ end }}
+          {{ if eq $cfg.list_style "numbered" }}</ol>{{ else }}</ul>{{ end }}
+      </section>{{ end }}{{ end }}
+  {{ if ne $cfg.show_software false }}{{ with $d.software }}
+      <section class="publication-group">
+        <h2 id="software">Software</h2>
+        <ul class="publication-list bullet">{{ range . }}
+            <li{{ with .id }} id="{{ . }}"{{ end }}>{{ partial "publications/item.html" . }}</li>
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}{{ end }}
+</section>{{ end }}

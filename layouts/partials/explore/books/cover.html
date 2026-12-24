@@ -1,0 +1,2 @@
+{{/* Use the local cover until a remote cover loads. */}}
+{{ with .cover }}<img src="{{ . | relURL }}" {{ with $.cover_remote }}data-cover-remote="{{ . }}"{{ end }} {{ with $.cover_alternate }}data-cover-alternate="{{ . }}"{{ end }} alt="Cover of {{ $.title }}" loading="lazy" decoding="async">{{ else }}<div class="book-cover-fallback">{{ .title }}</div>{{ end }}

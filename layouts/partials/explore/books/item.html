@@ -1,0 +1,29 @@
+{{/* Book or essay with optional notes, links, excerpts and story. */}}
+<li class="book-record" id="{{ .id }}">{{ if .cover }}{{ partial "explore/books/cover.html" . }}{{ end }}
+  <div>
+    <h3>{{ .title }}</h3>
+    <p class="reading-author">
+      {{- range slice .author .edition }}
+        {{- with . }}
+          {{- $text := strings.TrimSpace . -}}
+          {{ $text }}{{ if not (findRE `[.!?…][”’"')]*$` $text) }}.{{ end }}{{ " " }}
+        {{- end }}
+      {{- end }}
+    </p>
+    {{ with .notes }}
+      <p>{{ . }}</p>
+    {{ end }}{{ range .quotes }}
+      <p class="reading-passage">“{{ .text }}” <small>— {{ .reference }}</small>
+      </p>
+    {{ end }}
+    <div class="reading-actions">{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ if $.link_label }}{{ $.link_label }}{{ else if eq $.type "essay" }}Read essay{{ else }}Book details{{ end }} ↗</a>{{ end }}{{ with .pdf }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $.pdf_label | default "PDF" }} ↗</a>{{ end }}
+    </div>
+    {{ with .story }}
+      <details>
+        <summary>Personal note</summary>
+        <div class="prose max-w-none">{{ . | markdownify }}
+        </div>
+      </details>
+    {{ end }}
+  </div>
+</li>

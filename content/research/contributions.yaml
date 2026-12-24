@@ -1,0 +1,23 @@
+# Key by publication ID. Optional source overrides the paper link. context_url adds project details.
+heat-transfer-uq:
+  field: Uncertainty quantification, 2025
+  label: Uncertainty in steady-state heat transfer
+  description: Inferring heat flux and heat transfer coefficients from temperature measurements is an inverse problem in which measurement uncertainty affects the reliability of the estimates. Using experimental data from a copper rod, we compare two Bayesian sampling methods and least-squares estimation. Delayed Rejection Adaptive Metropolis (DRAM) gives narrower parameter distributions than conventional MCMC in our experiments.
+population-balance:
+  field: Mathematical modeling, 2025
+  label: Population balance equations
+  description: Particle growth and nucleation determine how particle sizes evolve, an important consideration in processes such as crystallization. Modeling both phenomena simultaneously leads to nonlinear population balance equations. We use homotopy analysis to reduce the coupled problem to a sequence of linear subproblems, with a parameter that allows us to control convergence.
+quantum-linear-systems:
+  field: Quantum computing, 2026
+  label: Quantum linear system solvers
+  description: Solving large linear systems is central to scientific computing, and quantum algorithms offer a different computational framework for this problem. In our collaborative project at the Gene Golub SIAM Summer School, we explored quantum linear system solvers and their underlying mathematical ideas. Our team received the Best Team Presentation Award.
+  context_url: https://sites.duke.edu/siamss2026/program-details/
+matrix-sketching-gsmmc:
+  field: Randomized numerical linear algebra, 2025
+  label: Matrix sketching and classification
+  description: Classification using least-squares methods can be expensive with large datasets. We investigate randomized sketches that reduce the dimension of the problem before solving it. On two biomedical datasets, we obtain classification accuracy comparable to deterministic least squares with reduced computational and storage requirements.
+direction-of-arrival-mpi:
+  field: Industrial mathematics, 2025
+  label: Direction of arrival estimation
+  description: Estimating the directions of incoming signals from sensor array measurements is fundamental to radar and array processing. In collaboration with RTX, we studied the mathematical structure of matrices learned by COSnet and compared them with those used in the classical MUSIC method.
+  source: https://www.siam.org/media/ijcjv0wn/mpi_2025_raytheon_report.pdf

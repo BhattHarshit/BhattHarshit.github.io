@@ -1,0 +1,56 @@
+{{ define "main" }}
+{{/* Talks and organized events share the same dates and optional links. */}}
+
+{{ $events := .Resources.Get "events.yaml" | transform.Unmarshal }}
+<section id="top" class="max-w-5xl mx-auto px-6 py-5">
+
+  <h1 class="primary-page-heading text-4xl font-bold text-gray-900 mb-4">{{ .Title }}</h1>
+
+    <div class="prose max-w-none research-links talks-page">
+
+      <section id="upcoming-events-section" class="hidden">
+        <h3 id="upcoming">Upcoming</h3>
+        <ul id="upcoming-events-list"></ul>
+      </section>
+
+      <section id="past-talks-section" class="hidden">
+        <h3 id="past-talks-heading">Past Participation</h3>
+        <ul id="past-talks-list"></ul>
+      </section>
+
+      <section id="organized-events-section" class="hidden">
+        <h3 id="organized-events">Organized Events</h3>
+        <ul id="organized-events-list"></ul>
+      </section>
+
+      <ul id="event-source">
+        {{ range slice (dict "kind" "talk" "items" $events.talks) (dict "kind" "organized" "items" $events.organizedEvents) }}
+          {{ $kind := .kind }}
+          {{ range .items }}
+            {{ $role := .role | default "" }}
+            {{ if eq $kind "organized" }}
+              {{ $role = replace (replace (replace $role "Organizer · " "") "Organizer and " "") "Organizer" "" }}
+            {{ end }}
+            <li class="event-source-item" data-kind="{{ $kind }}" data-start="{{ .startDate }}" data-end="{{ .endDate }}">
+              <span class="event-title">
+                {{ if .url }}
+                  <a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>
+                {{ else }}
+                  <span class="research-title-no-link">{{ .title }}</span>
+                {{ end }}
+              </span>
+              <span class="event-status-badge ongoing-badge hidden" data-pagefind-ignore="all">Ongoing</span>
+              <span class="event-meta"> — {{ with $role }}{{ . }}, {{ end }}{{ .location }}, {{ .dateText }}{{ if .speaker }}; Speaker: {{ if .speakerUrl }}<a href="{{ .speakerUrl }}" target="_blank" rel="noopener noreferrer">{{ .speaker }}</a>{{ else }}{{ .speaker }}{{ end }}{{ end }}.</span>
+              {{ with .slides }} <a class="event-material" href="{{ . }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-display" aria-hidden="true"></i> Slides ↗</a>{{ end }}
+              {{ with .poster }} <a class="event-material" href="{{ . }}" target="_blank" rel="noopener noreferrer">Poster ↗</a>{{ end }}
+              {{ if or .talkTitle .minisymposium .abstract }} <button data-pagefind-ignore="all" type="button" class="event-detail-toggle" aria-expanded="false">Talk details <span aria-hidden="true">▾</span></button><div class="event-detail-panel" hidden>{{ with .talkTitle }}<p>{{ . }}</p>{{ end }}{{ with .minisymposium }}<p>Minisymposium: {{ . }}</p>{{ end }}{{ with .abstract }}<div>{{ . | markdownify }}</div>{{ end }}</div>{{ end }}
+            </li>
+          {{ end }}
+        {{ end }}
+      </ul>
+
+    </div>
+
+</section>
+
+{{ end }}

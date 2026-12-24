@@ -1,0 +1,23 @@
+{{/* Hugo supplies the current routes. The production build adds searchable text. */}}
+{{- $urls := slice -}}
+{{- range site.Pages -}}
+  {{- if partial "search/include.html" . -}}
+    {{- with .OutputFormats.Get "HTML" -}}
+      {{- $urls = $urls | append .RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{/* Keep the same exclusions in Hugo preview and the published search index. */}}
+{{- $skip := slice
+  "site-back" "sr-only" "photo-top" "photo-zoom" "photo-format" "photo-empty" "photo-demo-note"
+  "home-news" "my-tools-grid" "explore-article-list" "articles-more-row" "reading-preview-layout"
+  "explore-photo-link" "explore-photo-empty" "sample-note" "explore-news-grid"
+  "article-index-list" "research-reading-list" "research-actions" "research-more-link"
+  "research-context-link" "research-contribution-link" "publication-actions" "reading-actions"
+  "event-material" "hb-news-more" "hb-news-detail" "hodlr-bar" "lab-toolbar" -}}
+{{- $tags := slice "nav" "button" "script" "style" "noscript" "template" "pre" "code"
+    "textarea" "svg" "math" "select" "summary" "input" "label" "dialog" -}}
+{{- $blocks := slice "p" "h1" "h2" "h3" "h4" "h5" "h6" "div" "li" "section" "article"
+    "br" "figure" "figcaption" "blockquote" "tr" "dt" "dd" "time" -}}
+{{- dict "pages" (sort $urls) "skipClasses" $skip "skipTags" $tags "blocks" $blocks | jsonify -}}

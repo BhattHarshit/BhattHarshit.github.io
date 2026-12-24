@@ -1,0 +1,648 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 660 166"
+   width="660"
+   height="166"
+   role="img"
+   aria-labelledby="title desc"
+   version="1.1"
+   id="svg76"
+   sodipodi:docname="hodlr-decomposition.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs76" />
+  <sodipodi:namedview
+     id="namedview76"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.0443982"
+     inkscape:cx="328.89753"
+     inkscape:cy="51.704415"
+     inkscape:window-width="1512"
+     inkscape:window-height="949"
+     inkscape:window-x="0"
+     inkscape:window-y="33"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="g76" />
+  <title
+     id="title">Two-level HODLR decomposition</title>
+  <desc
+     id="desc">The full matrix equals the sum of first-level sibling off-diagonal blocks, second-level sibling off-diagonal blocks, and leaf diagonal blocks. White cells represent zeros in each summand.</desc>
+  <g
+     font-family="system-ui, sans-serif"
+     text-anchor="middle"
+     fill="#334155"
+     id="g76">
+    <rect
+       x="12"
+       y="5"
+       width="33"
+       height="33"
+       fill="#596775"
+       id="rect1" />
+    <rect
+       x="45"
+       y="5"
+       width="33"
+       height="33"
+       fill="#b4c9e6"
+       id="rect2" />
+    <rect
+       x="78"
+       y="5"
+       width="33"
+       height="33"
+       fill="#809bc6"
+       id="rect3" />
+    <rect
+       x="111"
+       y="5"
+       width="33"
+       height="33"
+       fill="#809bc6"
+       id="rect4" />
+    <rect
+       x="12"
+       y="38"
+       width="33"
+       height="33"
+       fill="#b4c9e6"
+       id="rect5" />
+    <rect
+       x="45"
+       y="38"
+       width="33"
+       height="33"
+       fill="#596775"
+       id="rect6" />
+    <rect
+       x="78"
+       y="38"
+       width="33"
+       height="33"
+       fill="#809bc6"
+       id="rect7" />
+    <rect
+       x="111"
+       y="38"
+       width="33"
+       height="33"
+       fill="#809bc6"
+       id="rect8" />
+    <rect
+       x="12"
+       y="71"
+       width="33"
+       height="33"
+       fill="#809bc6"
+       id="rect9" />
+    <rect
+       x="45"
+       y="71"
+       width="33"
+       height="33"
+       fill="#809bc6"
+       id="rect10" />
+    <rect
+       x="78"
+       y="71"
+       width="33"
+       height="33"
+       fill="#596775"
+       id="rect11" />
+    <rect
+       x="111"
+       y="71"
+       width="33"
+       height="33"
+       fill="#b4c9e6"
+       id="rect12" />
+    <rect
+       x="12"
+       y="104"
+       width="33"
+       height="33"
+       fill="#809bc6"
+       id="rect13" />
+    <rect
+       x="45"
+       y="104"
+       width="33"
+       height="33"
+       fill="#809bc6"
+       id="rect14" />
+    <rect
+       x="78"
+       y="104"
+       width="33"
+       height="33"
+       fill="#b4c9e6"
+       id="rect15" />
+    <rect
+       x="111"
+       y="104"
+       width="33"
+       height="33"
+       fill="#596775"
+       id="rect16" />
+    <rect
+       x="12"
+       y="5"
+       width="132"
+       height="132"
+       fill="none"
+       stroke="#64748b"
+       stroke-width="1.1"
+       id="rect17" />
+    <path
+       d="M45 5v132 M12 38h132"
+       stroke="#94a3b8"
+       stroke-opacity=".44"
+       stroke-width=".8"
+       id="path17" />
+    <path
+       d="M78 5v132 M12 71h132"
+       stroke="#64748b"
+       stroke-opacity=".8"
+       stroke-width=".8"
+       id="path18" />
+    <path
+       d="M111 5v132 M12 104h132"
+       stroke="#94a3b8"
+       stroke-opacity=".44"
+       stroke-width=".8"
+       id="path19" />
+    <text
+       x="78"
+       y="156"
+       font-size="11.5"
+       id="text19">HODLR matrix</text>
+    <rect
+       x="183"
+       y="5"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect19" />
+    <rect
+       x="216"
+       y="5"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect20" />
+    <rect
+       x="249"
+       y="5"
+       width="33"
+       height="33"
+       fill="#809bc6"
+       id="rect21" />
+    <rect
+       x="282"
+       y="5"
+       width="33"
+       height="33"
+       fill="#809bc6"
+       id="rect22" />
+    <rect
+       x="183"
+       y="38"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect23" />
+    <rect
+       x="216"
+       y="38"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect24" />
+    <rect
+       x="249"
+       y="38"
+       width="33"
+       height="33"
+       fill="#809bc6"
+       id="rect25" />
+    <rect
+       x="282"
+       y="38"
+       width="33"
+       height="33"
+       fill="#809bc6"
+       id="rect26" />
+    <rect
+       x="183"
+       y="71"
+       width="33"
+       height="33"
+       fill="#809bc6"
+       id="rect27" />
+    <rect
+       x="216"
+       y="71"
+       width="33"
+       height="33"
+       fill="#809bc6"
+       id="rect28" />
+    <rect
+       x="249"
+       y="71"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect29" />
+    <rect
+       x="282"
+       y="71"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect30" />
+    <rect
+       x="183"
+       y="104"
+       width="33"
+       height="33"
+       fill="#809bc6"
+       id="rect31" />
+    <rect
+       x="216"
+       y="104"
+       width="33"
+       height="33"
+       fill="#809bc6"
+       id="rect32" />
+    <rect
+       x="249"
+       y="104"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect33" />
+    <rect
+       x="282"
+       y="104"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect34" />
+    <rect
+       x="183"
+       y="5"
+       width="132"
+       height="132"
+       fill="none"
+       stroke="#64748b"
+       stroke-width="1.1"
+       id="rect35" />
+    <path
+       d="M216 5v132 M183 38h132"
+       stroke="#94a3b8"
+       stroke-opacity=".44"
+       stroke-width=".8"
+       id="path35" />
+    <path
+       d="M249 5v132 M183 71h132"
+       stroke="#64748b"
+       stroke-opacity=".8"
+       stroke-width=".8"
+       id="path36" />
+    <path
+       d="M282 5v132 M183 104h132"
+       stroke="#94a3b8"
+       stroke-opacity=".44"
+       stroke-width=".8"
+       id="path37" />
+    <text
+       x="249"
+       y="156"
+       font-size="11.5px"
+       id="text37"><tspan
+         sodipodi:role="line"
+         id="tspan77"
+         x="249"
+         y="156">level1</tspan></text>
+    <rect
+       x="345"
+       y="5"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect37" />
+    <rect
+       x="378"
+       y="5"
+       width="33"
+       height="33"
+       fill="#b4c9e6"
+       id="rect38" />
+    <rect
+       x="411"
+       y="5"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect39" />
+    <rect
+       x="444"
+       y="5"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect40" />
+    <rect
+       x="345"
+       y="38"
+       width="33"
+       height="33"
+       fill="#b4c9e6"
+       id="rect41" />
+    <rect
+       x="378"
+       y="38"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect42" />
+    <rect
+       x="411"
+       y="38"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect43" />
+    <rect
+       x="444"
+       y="38"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect44" />
+    <rect
+       x="345"
+       y="71"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect45" />
+    <rect
+       x="378"
+       y="71"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect46" />
+    <rect
+       x="411"
+       y="71"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect47" />
+    <rect
+       x="444"
+       y="71"
+       width="33"
+       height="33"
+       fill="#b4c9e6"
+       id="rect48" />
+    <rect
+       x="345"
+       y="104"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect49" />
+    <rect
+       x="378"
+       y="104"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect50" />
+    <rect
+       x="411"
+       y="104"
+       width="33"
+       height="33"
+       fill="#b4c9e6"
+       id="rect51" />
+    <rect
+       x="444"
+       y="104"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect52" />
+    <rect
+       x="345"
+       y="5"
+       width="132"
+       height="132"
+       fill="none"
+       stroke="#64748b"
+       stroke-width="1.1"
+       id="rect53" />
+    <path
+       d="M378 5v132 M345 38h132"
+       stroke="#94a3b8"
+       stroke-opacity=".44"
+       stroke-width=".8"
+       id="path53" />
+    <path
+       d="M411 5v132 M345 71h132"
+       stroke="#64748b"
+       stroke-opacity=".8"
+       stroke-width=".8"
+       id="path54" />
+    <path
+       d="M444 5v132 M345 104h132"
+       stroke="#94a3b8"
+       stroke-opacity=".44"
+       stroke-width=".8"
+       id="path55" />
+    <text
+       x="411"
+       y="156"
+       font-size="11.5px"
+       id="text55"><tspan
+         sodipodi:role="line"
+         id="tspan79"
+         x="411"
+         y="156">level 2</tspan></text>
+    <rect
+       x="507"
+       y="5"
+       width="33"
+       height="33"
+       fill="#596775"
+       id="rect55" />
+    <rect
+       x="540"
+       y="5"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect56" />
+    <rect
+       x="573"
+       y="5"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect57" />
+    <rect
+       x="606"
+       y="5"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect58" />
+    <rect
+       x="507"
+       y="38"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect59" />
+    <rect
+       x="540"
+       y="38"
+       width="33"
+       height="33"
+       fill="#596775"
+       id="rect60" />
+    <rect
+       x="573"
+       y="38"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect61" />
+    <rect
+       x="606"
+       y="38"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect62" />
+    <rect
+       x="507"
+       y="71"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect63" />
+    <rect
+       x="540"
+       y="71"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect64" />
+    <rect
+       x="573"
+       y="71"
+       width="33"
+       height="33"
+       fill="#596775"
+       id="rect65" />
+    <rect
+       x="606"
+       y="71"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect66" />
+    <rect
+       x="507"
+       y="104"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect67" />
+    <rect
+       x="540"
+       y="104"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect68" />
+    <rect
+       x="573"
+       y="104"
+       width="33"
+       height="33"
+       fill="#fff"
+       id="rect69" />
+    <rect
+       x="606"
+       y="104"
+       width="33"
+       height="33"
+       fill="#596775"
+       id="rect70" />
+    <rect
+       x="507"
+       y="5"
+       width="132"
+       height="132"
+       fill="none"
+       stroke="#64748b"
+       stroke-width="1.1"
+       id="rect71" />
+    <path
+       d="M540 5v132 M507 38h132"
+       stroke="#94a3b8"
+       stroke-opacity=".44"
+       stroke-width=".8"
+       id="path71" />
+    <path
+       d="M573 5v132 M507 71h132"
+       stroke="#64748b"
+       stroke-opacity=".8"
+       stroke-width=".8"
+       id="path72" />
+    <path
+       d="M606 5v132 M507 104h132"
+       stroke="#94a3b8"
+       stroke-opacity=".44"
+       stroke-width=".8"
+       id="path73" />
+    <text
+       x="573"
+       y="156"
+       font-size="11.5"
+       id="text73">Leaf diagonal</text>
+    <text
+       x="163"
+       y="79"
+       font-size="23"
+       fill="#64748b"
+       id="text74">=</text>
+    <text
+       x="330"
+       y="79"
+       font-size="23"
+       fill="#64748b"
+       id="text75">+</text>
+    <text
+       x="492"
+       y="79"
+       font-size="23"
+       fill="#64748b"
+       id="text76">+</text>
+  </g>
+</svg>

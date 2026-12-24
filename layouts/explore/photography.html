@@ -1,0 +1,121 @@
+{{ define "main" }}
+{{/* Album filters and viewer. Edit the challenge in entrance.yaml. */}}
+
+{{ $page := . }}
+{{ $entrance := .Resources.Get "entrance.yaml" | transform.Unmarshal }}
+{{ $photos := partial "explore/photography/records.html" (dict "page" . "album" "gallery") }}
+{{ $personal := partial "explore/photography/records.html" (dict "page" . "album" "personal") }}
+{{ $motion := false }}
+{{ range $photos }}
+  {{ if in (slice ".gif" ".mp4" ".webm" ".m4v") (lower (path.Ext .name)) }}
+    {{ $motion = true }}
+  {{ end }}
+{{ end }}
+<section class="photo-journal" aria-label="Photography album">
+  <div class="photo-top"><a href="{{ "explore/" | relURL }}">← Back to Explore</a></div>
+  <header class="photo-heading"><h1>{{ .Title }}</h1><p>{{ .Params.caption }}</p></header>
+
+  {{ if not $photos }}<p class="photo-demo-note">Sample album · Licensed photographs, credited below.</p>{{ end }}
+  {{ with .Content }}<div class="photo-intro">{{ . }}</div>{{ end }}
+  <section class="photo-hero" data-photo-hero data-pagefind-ignore="all" aria-label="Featured photographs" hidden>
+    <div class="photo-hero-stage" tabindex="0" aria-label="Featured photograph. Use left and right arrow keys to browse.">
+      <a class="photo-hero-link" data-hero-open href="#" aria-label="View full photograph"><img data-hero-img alt="" decoding="async"></a>
+      <div class="photo-hero-controls"><button type="button" data-hero-prev aria-label="Previous featured photograph">‹</button><button type="button" data-hero-next aria-label="Next featured photograph">›</button>
+      </div>
+    </div>
+    <div class="photo-hero-caption">
+      <div>
+        <h2 data-hero-title>
+        </h2>
+        <p data-hero-meta>
+        </p>
+        <p class="photo-hero-story" data-hero-story id="hero-story">
+        </p><button type="button" class="photo-hero-story-toggle" data-hero-story-toggle aria-controls="hero-story" aria-expanded="false" hidden>…</button>
+      </div>
+      <div class="photo-hero-position"><span data-hero-count></span>
+        <div class="photo-hero-track" aria-hidden="true"><span data-hero-progress></span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="photo-toolbar" hidden data-pagefind-ignore="all">
+    <div class="photo-filters" role="group" aria-label="Filter photography by subject">
+      {{ range slice "All" "Places" "Perspectives" "Wildlife" "In the Frame" }}<button type="button" data-filter="{{ if eq . "All" }}all{{ else if eq . "In the Frame" }}Personal{{ else }}{{ . }}{{ end }}" aria-pressed="{{ if eq . "All" }}true{{ else }}false{{ end }}">{{ . }}</button>{{ end }}
+    </div>
+    <button type="button" class="photo-motion-control" aria-pressed="false" data-motion-control {{ if not $motion }}hidden{{ end }}>Pause motion</button>
+  </div>
+  <section class="lens-panel" data-lens-panel hidden data-pagefind-ignore="all" aria-label="In the Frame">
+    <div class="lens-stage" data-lens-stage="welcome">
+      <p class="lens-eyebrow">MOMENTS WORTH KEEPING</p><h2>In the Frame</h2>
+      <p class="lens-lead">Are you really curious to see a few moments from my life??</p>
+      <div class="lens-choice"><button type="button" class="lens-primary" data-lens-yes>Of course!</button><span class="lens-no-slot"><button type="button" class="lens-no" data-lens-no tabindex="-1" aria-label="Not really — a playful escaping button">{{ (index $entrance.steps 0).label }}</button></span>
+      </div>
+      <p class="lens-whisper" data-lens-whisper aria-live="polite"></p>
+    </div>
+    <div class="lens-stage" data-lens-stage="mode" hidden>
+      <p class="lens-eyebrow">A LITTLE DETOUR</p>
+      <h2>Curiosity comes at a price.</h2>
+      <p class="lens-lead">Fortunately, the currency is mathematics.</p>
+      <div class="lens-modes"><button type="button" data-lens-mode="easy"><span class="lens-mode-mark">1 + 1</span><strong>Easy route</strong><span>Multiple choice</span></button><button type="button" data-lens-mode="hard"><span class="lens-mode-mark">∫</span><strong>Mathematician’s route</strong><span>Direct answer</span></button>
+      </div>
+    </div>
+    <div class="lens-stage lens-question" data-lens-stage="question" hidden>
+      <div class="lens-question-top"><span class="lens-eyebrow" data-lens-mode-label></span><button type="button" class="lens-text-button" data-lens-change>Change route</button>
+      </div>
+      <h2 data-lens-question tabindex="-1"></h2><div data-lens-options class="lens-options"></div>
+      <form data-lens-form hidden><label class="lens-sr-only" for="lens-answer">Your answer</label><input id="lens-answer" autocomplete="off" maxlength="80" placeholder="Your answer" required><button class="lens-primary" type="submit">Let me in →</button>
+      </form>
+      <p class="lens-feedback" data-lens-feedback role="status" aria-live="polite"></p>
+      <button type="button" class="lens-text-button" data-lens-next>Try a different question ↗</button>
+    </div>
+    <div class="lens-stage lens-success" data-lens-stage="success" hidden role="status"><span class="lens-success-mark" aria-hidden="true">✓</span>
+      <h2>Access granted.</h2>
+      <p>Mathematically qualified. Enjoy the album.</p>
+    </div>
+  </section>
+  <div class="lens-unlocked" data-lens-unlocked hidden data-pagefind-ignore="all">
+    <p class="lens-eyebrow">MOMENTS WORTH KEEPING</p>
+    <h2 tabindex="-1">In the Frame</h2>
+    {{ if not $personal }}
+      <p class="photo-demo-note">Demonstration photographs · Not photographs of Harshit Bhatt. Replaced automatically when personal media is added.</p>
+    {{ end }}
+    {{ if not $personal }}<p class="photo-empty">No personal photographs on display yet.</p>{{ end }}</div>
+  <div class="photo-grid" id="photo-grid">
+    {{ range $i, $photo := $photos }}
+      {{ partial "explore/photography/card.html" (dict "page" $page "photo" $photo "id" (printf "public-%d" $i)) }}
+    {{ end }}
+  </div>
+  <template id="photo-personal-template" data-pagefind-ignore="all">{{ range $i, $photo := $personal }}{{ partial "explore/photography/card.html" (dict "page" $page "photo" $photo "id" (printf "personal-%d" $i)) }}{{ end }}</template>
+  <script type="application/json" id="lens-questions" data-pagefind-ignore="all">{{ (dict "steps" $entrance.steps "easy" $entrance.easy "hard" $entrance.hard) | jsonify | safeJS }}</script>
+  {{ if not $photos }}<p class="photo-empty" data-photo-empty>No photographs yet.</p>{{ end }}
+  <noscript><style>.photo-story-preview{display:none!important}.photo-story-full[hidden]{display:block!important}</style></noscript>
+
+</section>
+<template id="lens-finale" data-pagefind-ignore="all">
+  {{ with $entrance.finale }}
+    <dialog class="lens-finale" aria-labelledby="lens-finale-title">
+      <canvas class="lens-fireworks" aria-hidden="true"></canvas>
+      <div class="lens-finale-layout">
+        <div class="lens-finale-content">
+          <h2 id="lens-finale-title"><span class="lens-finale-prelude">{{ .prelude }}</span><span class="lens-finale-victory">{{ .title }}</span>
+          </h2>
+          <p class="lens-finale-lead">{{ .message }}</p>
+          <div class="lens-finale-actions">
+            <button type="button" class="lens-finale-continue" autofocus>{{ .action }} <span aria-hidden="true">→</span></button>
+            <button type="button" class="lens-finale-dismiss"></button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  {{ end }}
+</template>
+<dialog id="photo-lightbox" class="photo-lightbox" aria-label="Photograph viewer" data-pagefind-ignore="all">
+  <div class="photo-lightbox-top"><span data-photo-count></span>
+    <div class="photo-view-actions"><a data-photo-original href="#" target="_blank" rel="noopener noreferrer">Full resolution ↗</a><button type="button" data-photo-close aria-label="Close image viewer">×</button>
+    </div>
+  </div>
+  <div class="photo-lightbox-stage"><button type="button" data-photo-prev aria-label="Previous photograph">‹</button><img alt=""><video controls playsinline preload="metadata" hidden></video><button type="button" data-photo-next aria-label="Next photograph">›</button>
+  </div>
+  <div class="photo-lightbox-caption">
+  </div></dialog>
+{{ end }}

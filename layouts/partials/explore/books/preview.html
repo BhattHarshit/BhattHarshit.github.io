@@ -1,0 +1,34 @@
+{{/* Featured titles lead the three-book shelf. */}}
+<section class="explore-preview-section">
+  <div class="explore-section-head"><h2>Reading Collection</h2></div>
+  {{ $bookPage := . }}
+  {{ $catalog := .Resources.Get "books.yaml" | transform.Unmarshal }}
+  {{ $books := slice }}
+  {{ range $catalog }}
+    {{ if and (ne (or .type "book") "essay") .featured }}
+      {{ $books = $books | append . }}
+    {{ end }}
+  {{ end }}
+  {{ range $catalog }}
+    {{ if and (ne (or .type "book") "essay") (not .featured) }}
+      {{ $books = $books | append . }}
+    {{ end }}
+  {{ end }}
+
+  {{ partial "explore/books/carousel.html" $bookPage }}
+  <div class="reading-preview-layout">
+    <div class="reading-shelf" data-reading-shelf>
+      <div class="explore-book-shelf" id="explore-book-shelf" tabindex="0" role="region" aria-label="Book collection, horizontally scrollable">
+        {{ range $books }}<a href="{{ $bookPage.RelPermalink }}#{{ .id }}" class="explore-book-card">{{ partial "explore/books/cover.html" . }}
+          <h3>{{ .title }}</h3>
+          <p>{{ .author }}</p></a>{{ end }}
+      </div>
+      <div class="reading-shelf-controls" hidden><button type="button" data-shelf-prev aria-label="Previous books" aria-controls="explore-book-shelf"><span aria-hidden="true">‹</span></button>
+        <div class="shelf-progress" aria-hidden="true"><span></span>
+        </div><button type="button" data-shelf-next aria-label="Next books" aria-controls="explore-book-shelf"><span aria-hidden="true">›</span></button>
+      </div>
+    </div>
+    <a href="{{ $bookPage.RelPermalink }}" class="reading-more"><strong>Reading collection <span aria-hidden="true">→</span></strong><small>More books, essays, articles &amp; quotes</small></a>
+  </div>
+
+</section>

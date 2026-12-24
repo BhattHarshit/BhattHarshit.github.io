@@ -1,0 +1,52 @@
+{{/* crop and focal frame the media. row, span and align position personal photos. */}}
+{{ $page := .page }}
+{{ $photo := .photo }}
+{{ $i := .id }}
+{{ $meta := $photo.meta }}
+{{ $m := partial "explore/photography/media.html" (dict "page" $page "photo" $photo) }}
+{{ $personal := eq $photo.album "Personal" }}
+{{ $span := printf "%v" $meta.span }}
+{{ $explicitSpan := and $personal (in (slice "1" "2") $span) }}
+{{ $featured := and $meta.featured (not $explicitSpan) }}
+<figure class="photo-card{{ if $featured }} photo-featured{{ end }}{{ if $m.video }} photo-video{{ end }}"
+  data-name="{{ $photo.name }}"{{ if $personal }} data-date="{{ with $meta.date }}{{ . }}{{ end }}" data-weight="{{ $photo.weight }}"{{ with $meta.row }} data-row="{{ . }}"{{ end }}{{ end }} {{ if $explicitSpan }}data-span="{{ $span }}"{{ if eq $span "2" }}{{ with $meta.align }} data-align="{{ . }}"{{ end }}{{ end }}{{ end }}
+  data-hero="{{ if and (isset $meta "hero") (not $meta.hero) }}false{{ else }}true{{ end }}" data-hero-focal="{{ $meta.hero_focal | default "50% 50%" }}"
+  data-width="{{ $m.width }}" data-height="{{ $m.height }}" data-motion="{{ or $m.video $m.gif }}"
+  data-album="{{ $photo.album | default "Places" }}" {{ with $meta.crop }}data-crop="{{ . }}"{{ end }} {{ with $meta.focal }}data-focal="{{ . }}"{{ end }}>
+  <a class="photo-image-link" href="{{ $m.url }}" aria-label="View full media: {{ $m.alt }}">
+    {{ if $m.video }}
+      <video class="photo-media" src="{{ $m.src }}" {{ with $m.poster }}poster="{{ . }}"{{ end }} muted loop playsinline preload="none" aria-label="{{ $m.alt }}" {{ if and $m.width $m.height }}width="{{ $m.width }}" height="{{ $m.height }}"{{ end }}></video><span class="photo-format" aria-hidden="true">▶ Motion</span>
+    {{ else }}
+      {{ if $m.still }}<picture><source media="(prefers-reduced-motion: reduce)" srcset="{{ $m.still }}">{{ end }}<img src="{{ $m.src }}" {{ with $m.srcset }}srcset="{{ . }}" sizes="{{ if $featured }}(max-width: 1320px) 92vw, 1208px{{ else if and $explicitSpan (eq $span "2") }}(max-width: 1100px) 92vw, (max-width: 1320px) 62vw, 810px{{ else }}(max-width: 600px) 92vw, (max-width: 1160px) 46vw, 400px{{ end }}"{{ end }} {{ if and $m.width $m.height }}width="{{ $m.width }}" height="{{ $m.height }}"{{ end }} alt="{{ $m.alt }}" loading="lazy" decoding="async" {{ if $m.still }}data-still="{{ $m.still }}"{{ end }}>{{ if $m.still }}</picture>{{ end }}
+      {{ if $m.gif }}<span class="photo-format" aria-hidden="true">Motion</span>{{ end }}
+    {{ end }}
+    <span class="photo-zoom" aria-hidden="true">↗</span>
+  </a>
+  {{ if or $meta.title $meta.story $meta.location $meta.date $meta.credit }}<figcaption>
+    {{ with $meta.title }}<h2>{{ . }}</h2>{{ end }}
+    {{ if or $meta.location $meta.date }}
+      <p class="photo-meta">
+        {{ with $meta.location }}{{ . }}{{ end }}{{ if and $meta.location $meta.date }} · {{ end }}
+        {{ with $meta.date }}
+          {{ if findRE `^[0-9]{4}-[0-9]{2}$` (string .) }}
+            {{ time.Format "January 2006" (printf "%s-01" .) }}
+          {{ else }}
+            {{ . }}
+          {{ end }}
+        {{ end }}
+      </p>
+    {{ end }}
+    {{ with $meta.story }}
+      <div class="photo-story">
+        <div class="photo-story-preview" data-pagefind-ignore="all">{{ . | markdownify | plainify }}</div><button
+          data-pagefind-ignore="all" type="button" class="photo-story-toggle" aria-expanded="false"
+          aria-controls="photo-story-{{ $i }}" aria-label="Read full story" hidden>…</button>
+        <div class="photo-story-full" id="photo-story-{{ $i }}" hidden>{{ . | markdownify }}</div>
+      </div>
+    {{ end }}
+    {{ with $meta.credit }}
+      <p class="photo-credit">Photo: {{ . }}{{ with $meta.source }} · <a href="{{ . }}" target="_blank" rel="noopener noreferrer">Source</a>{{ end }}{{ with $meta.license }} · {{ . }}{{ end }}</p>
+    {{ end }}
+  </figcaption>
+  {{ end }}
+</figure>

@@ -1,0 +1,10 @@
+{{/* Inline and display delimiters match the Goldmark settings in hugo.toml. */}}
+{{ if .Params.math }}
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true, processEnvironments: true, tags: 'ams', macros: { R: '\\mathbb{R}', C: '\\mathbb{C}', norm: ['\\left\\lVert #1 \\right\\rVert', 1] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code','annotation','annotation-xml'] }
+};
+</script>
+<script defer src="{{ "vendor/mathjax/tex-svg.js" | relURL }}"></script>
+{{ end }}

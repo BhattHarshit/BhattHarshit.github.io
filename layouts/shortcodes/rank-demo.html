@@ -1,0 +1,12 @@
+{{/* Interactive rank, storage and approximation error for a 32 × 32 matrix. */}}
+<figure class="math-lab" data-rank-demo>
+  <div class="lab-toolbar"><span class="lab-title">Rank, error and storage</span><label>Rank <output>4</output><input type="range" min="0" max="32" value="4" aria-label="Approximation rank"></label>
+  </div><svg viewBox="0 0 340 150" role="img" aria-label="Synthetic singular values and retained terms"><g data-bars></g></svg>
+  <div class="lab-metrics">
+    <div><small>Relative Frobenius error</small><strong data-error></strong>
+    </div>
+    <div><small>Factor entries / dense entries</small><strong data-storage></strong>
+    </div>
+  </div>
+  <figcaption>Synthetic spectrum σᵢ = exp(−0.19(i−1)), n = 32; the exact truncated-SVD error, not an experimental randomized result.</figcaption>
+</figure>

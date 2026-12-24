@@ -1,0 +1,47 @@
+{{/* Shared styles and scripts load first. Section assets follow in dependency order. */}}
+{{ $styles := slice "site/base" "site/icons" "site/layout" "site/search" "site/prose" }}
+{{ $scripts := slice "site/controls" "site/search" }}
+{{ if .IsHome }}
+  {{ $styles = $styles | append "home/home" }}
+{{ else if eq .Section "explore" }}
+  {{ $styles = $styles | append "explore/explore" }}
+  {{ if .IsPage }}
+    {{ if eq .Parent.Layout "articles" }}
+      {{ $scripts = $scripts | append "explore/articles/links" }}
+      {{ if or (.HasShortcode "rank-demo") (.HasShortcode "hodlr-demo") }}{{ $scripts = $scripts | append "explore/articles/figures" }}{{ end }}
+    {{ else }}
+      {{ $styles = $styles | append "explore/tools/links" }}
+    {{ end }}
+  {{ else }}
+    {{ if or (not .Layout) (eq .Layout "tools") }}
+      {{ $scripts = $scripts | append "explore/tools/info" }}
+    {{ end }}
+    {{ if or (not .Layout) (eq .Layout "books") }}
+      {{ $scripts = $scripts | append "explore/books/covers" }}
+    {{ end }}
+    {{ if not .Layout }}{{ $scripts = $scripts | append "explore/books/carousels" }}{{ end }}
+    {{ if eq .Layout "photography" }}
+      {{ $styles = $styles | append "explore/photography/gallery" }}
+      {{ $scripts = $scripts | append "explore/photography/gallery" "explore/photography/entrance" }}
+    {{ end }}
+  {{ end }}
+{{ else if in (slice "teaching" "news" "conferences" "research" "publications") .Section }}
+  {{ $styles = $styles | append (printf "%s/%s" .Section .Section) }}
+  {{ if .IsSection }}
+    {{ if eq .Section "teaching" }}{{ $scripts = $scripts | append "teaching/courses" }}{{ end }}
+    {{ if eq .Section "news" }}{{ $scripts = $scripts | append "news/news" }}{{ end }}
+    {{ if eq .Section "conferences" }}{{ $scripts = $scripts | append "conferences/events" }}{{ end }}
+  {{ end }}
+  {{ if or (eq .Section "publications") (and (eq .Section "research") .IsPage) }}
+    {{ $scripts = $scripts | append "publications/actions" }}
+  {{ end }}
+{{ end }}
+{{ if .Params.toc }}{{ $scripts = $scripts | append "site/toc" }}{{ end }}
+{{ range $styles }}
+  {{ $file := resources.Get (printf "%s.css" .) | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $file.RelPermalink }}">
+{{ end }}
+{{ range $scripts }}
+  {{ $file := resources.Get (printf "%s.js" .) | fingerprint }}
+  <script defer src="{{ $file.RelPermalink }}"></script>
+{{ end }}

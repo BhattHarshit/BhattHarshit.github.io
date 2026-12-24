@@ -1,21 +1,45 @@
-baseURL = "https://bhattharshit.github.io/" # Your GitHub Pages URL
+# Site identity, URLs, rendering and optional services.
+baseURL = "https://bhattharshit.github.io/"
 languageCode = "en-us"
 title = "Harshit Bhatt"
- # theme = "" # Leave empty unless you install a specific Hugo theme
 
-[params]
-  # You can add any global parameters here if you have them
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
 
-# These are for taxonomies, even if you don't use them heavily, good to define
-[taxonomies]
-  category = "categories"
-  tag = "tags"
+[markup.goldmark.renderer]
+  unsafe = true
 
-  [markup]
-  [markup.goldmark]
-    [markup.goldmark.renderer]
-      # This setting allows raw HTML to be rendered in Markdown files.
-      unsafe = true
+[markup.goldmark.extensions.passthrough]
+  enable = true
 
+[markup.goldmark.extensions.passthrough.delimiters]
+  block = [['\[', '\]'], ['$$', '$$'], ['\begin{equation}', '\end{equation}'], ['\begin{align}', '\end{align}'], ['\begin{equation*}', '\end{equation*}'], ['\begin{align*}', '\end{align*}']]
+  inline = [['\(', '\)'], ['$', '$']]
 
-  
+[params.comments]
+  issoEndpoint = ""
+
+[params.analytics]
+  enabled = true
+  siteCode = "bhattharshit"
+
+# Publish media at their permanent URLs. Serve workshop slides as standalone HTML.
+[[module.mounts]]
+  source = "static"
+  target = "static"
+[[module.mounts]]
+  source = "content/news/images"
+  target = "static/images/news"
+[[module.mounts]]
+  source = "content/research/figures"
+  target = "static/images/research"
+[[module.mounts]]
+  source = "content/explore/books/covers"
+  target = "static/images/reading"
+[[module.mounts]]
+  source = "content/explore/tools/academic-websites/slides"
+  target = "static/explore/academic-websites"
+[[module.mounts]]
+  source = "content"
+  target = "content"
+  excludeFiles = ["explore/tools/academic-websites/slides/**"]

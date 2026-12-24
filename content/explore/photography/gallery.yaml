@@ -1,0 +1,514 @@
+# image is a filename in images/. album: Places, Perspectives or Wildlife. Lower weight first.
+# Optional: title, alt, story, date, location, hidden, featured, hero, hero_focal, preview_rank, preview_focal.
+# Media: crop (e.g. "4 / 5"), focal, width, height, preview, preview_large, poster, still.
+photos:
+- image: blue-ridge-sunset.jpg
+  title: The last light
+  album: Places
+  alt: Orange sunset behind layers of blue mountain ridges
+  width: 4032
+  height: 2268
+  location: Shenandoah National Park
+  date: 2025-07
+  story: During an evening hike. We were the only ones on that mountain, literally.
+  preview: previews/blue-ridge-sunset-800.webp
+  preview_large: previews/blue-ridge-sunset-1600.webp
+  weight: 10
+  featured: true
+  preview_rank: 1
+  preview_focal: 50% 53%
+
+- image: butterfly-on-hand.jpg
+  title: A brief encounter
+  album: Wildlife
+  alt: Butterfly resting on a hand in a green garden
+  width: 3024
+  height: 4032
+  story: I used to go for morning walks, sit somewhere, and read. That day, I had some company, so we played a little.
+  location: Raleigh, North Carolina
+  date: 2024-07
+  preview: previews/butterfly-on-hand-800.webp
+  preview_large: previews/butterfly-on-hand-1600.webp
+  weight: 20
+
+- image: new-york-waterfront.jpg
+  title: NYC at night
+  album: Places
+  alt: Illuminated Manhattan skyline and bridge reflected in the East River
+  width: 4032
+  height: 3024
+  location: New York City, New York
+  date: 2024-12
+  story: While walking across the river before beginning our ferry ride.
+  preview: previews/new-york-waterfront-800.webp
+  preview_large: previews/new-york-waterfront-1600.webp
+  weight: 30
+  preview_rank: 3
+
+- image: ornate-ceiling.jpg
+  title: Looking up
+  album: Perspectives
+  alt: Two intricately ornamented square ceiling panels viewed from below
+  width: 4284
+  height: 5712
+  location: Akshardham Temple, New Jersey
+  date: 2024-05
+  preview: previews/ornate-ceiling-800.webp
+  preview_large: previews/ornate-ceiling-1600.webp
+  weight: 40
+
+- image: a-paddler-at-dusk.jpg
+  title: Stillness
+  album: Places
+  alt: A lone paddler silhouetted on golden water at sunset
+  width: 2268
+  height: 4032
+  location: North Carolina
+  date: 2026-12
+  story: While relishing the calmness of water and embracing the serenity of myriad colors in the sky.
+  preview: previews/a-paddler-at-dusk-800.webp
+  preview_large: previews/a-paddler-at-dusk-1600.webp
+  weight: 50
+  preview_rank: 2
+  crop: 3/4
+  preview_focal: 50% 68%
+
+- image: museum-glazed-lion.jpg
+  title: An old lion
+  album: Perspectives
+  alt: Glazed brick relief depicting a striding lion against a blue background
+  width: 5712
+  height: 3213
+  location: RISD Museum, Rhode Island
+  date: 2026-02
+  story: One of the oldest masterpieces at the museum, dating back to the Babylonian era (604–562 BCE). It reminded me of the cool book "The Richest Man in Babylon" — definitely a good read.
+  preview: previews/museum-glazed-lion-800.webp
+  preview_large: previews/museum-glazed-lion-1600.webp
+  weight: 60
+
+- image: smoky-mountain-ridges.jpg
+  title: Beyond the ridges
+  album: Places
+  alt: Blue-green mountain ridges beneath large clouds
+  width: 5712
+  height: 3213
+  location: Great Smoky Mountains
+  date: 2026-09
+  story: We had two holidays. My friend once again said, "Why don't we go to the mountains?" So, we went and were both amazed.
+  preview: previews/smoky-mountain-ridges-800.webp
+  preview_large: previews/smoky-mountain-ridges-1600.webp
+  weight: 70
+
+- image: varanasi-evening-ceremony.mp4
+  title: An evening on the Ganges
+  album: Places
+  alt: Video of an illuminated riverside ceremony and gathering at night
+  width: 1920
+  height: 1080
+  location: Varanasi, India
+  date: 2025-12
+  story: During an evening prayer by the Ganges with my family. It was one of those rare moments in life.
+  poster: previews/varanasi-evening-ceremony-poster.jpg
+  weight: 80
+  preview: previews/varanasi-evening-ceremony-motion.mp4
+
+
+- image: raccoon-on-the-grass.jpg
+  title: A curious visitor
+  album: Wildlife
+  alt: Raccoon standing in grass and looking toward the camera
+  width: 3024
+  height: 4032
+  story: That day I went to my gallery and the raccoon wanted me to be the paparazzi. You know what I did next.
+  location: Raleigh, North Carolina
+  date: 2024-04
+  preview: previews/raccoon-on-the-grass-800.webp
+  preview_large: previews/raccoon-on-the-grass-1600.webp
+  weight: 90
+
+- image: forest-in-the-clouds.mp4
+  title: Inside the cloud
+  album: Places
+  alt: Video of a misty forest and trail between tall trees
+  width: 1080
+  height: 1920
+  location: Great Smoky Mountains
+  date: 2026-09
+  story: What do you do when you can touch the clouds? Well, feel a few first and capture the rest.
+  poster: previews/forest-in-the-clouds-poster.jpg
+  weight: 100
+  preview: previews/forest-in-the-clouds-motion.mp4
+  
+
+- image: turtle-in-the-grass.jpg
+  title: At its own pace
+  album: Wildlife
+  alt: Turtle in short grass near trees
+  width: 1868
+  height: 3320
+  location: Raleigh, North Carolina
+  story: Another day. Another morning walk. Another guest. It was so excited and was walking in the middle of the road, probably thinking, "Who people? Who sidewalk? I am the king." I told him this is not how it works and moved him to a safe spot.
+  date: 2026-07
+  preview: previews/turtle-in-the-grass-800.webp
+  preview_large: previews/turtle-in-the-grass-1600.webp
+  weight: 110
+  crop: 4/5
+  focal: 30% 70%
+
+- image: raleigh-church-moon.jpg
+  title: Moon and the chapel
+  album: Places
+  alt: A red-brick church and its tower beneath a deep blue sky and moon
+  width: 2955
+  height: 4031
+  location: Raleigh, North Carolina
+  date: 2025-01
+  preview: previews/raleigh-church-moon-800.webp
+  preview_large: previews/raleigh-church-moon-1600.webp
+  weight: 120
+
+- image: museum-buddha-sculpture.jpg
+  title: The wooden Buddha
+  album: Perspectives
+  alt: Seated Buddha sculpture against a dark red museum wall
+  width: 3510
+  height: 4657
+  location: Providence, Rhode Island
+  date: 2026-02
+  story: It was originally the main figure of worship in a temple. One day, a fire broke out and destroyed everything, yet this figure escaped that fate. It depicts Buddha Mahavairocana (Dainichi Nyorai) and dates to ca. 1150–1200. This is also the largest wooden Japanese sculpture in the US.
+  preview: previews/museum-buddha-sculpture-800.webp
+  preview_large: previews/museum-buddha-sculpture-1600.webp
+  weight: 130
+
+- image: himalayan-horizon.jpg
+  title: The distant Himalayas
+  album: Places
+  alt: Snow-covered Himalayan peaks beyond hazy blue mountain ridges
+  width: 4032
+  height: 2268
+  location: Uttarakhand, India
+  date: 2025-12
+  story: This view is along a route I have been taking since childhood whenever we go to my village. Though it's not visible in this picture, my father showed me the "OM" sign in the snow in the Himalayas, a sight he has cherished since childhood.
+  preview: previews/himalayan-horizon-800.webp
+  preview_large: previews/himalayan-horizon-1600.webp
+  weight: 140
+
+- image: sunflower.mp4
+  title: Sunflower and bee
+  album: Wildlife
+  alt: Close video of a pale sunflower backlit by the sky
+  width: 1080
+  height: 1920
+  location: Raleigh, North Carolina
+  date: 2026-07
+  story: The capricious bee was having an early dinner before it got dark.
+  weight: 150
+
+- image: niagara-in-motion.mp4
+  title: The tranquil waterfall
+  album: Places
+  alt: Wide video of water cascading over Niagara Falls
+  width: 1920
+  height: 1080
+  location: Niagara Falls
+  date: 2025-10
+  story: It was a fall break, we went for a stroll. We thought of a trip, the nature seemed to call. Then what, we came home and left for Niagara Falls!
+  poster: previews/niagara-in-motion-poster.jpg
+  weight: 160
+
+- image: pink-blossoms.jpg
+  title: Spring's grace
+  album: Perspectives
+  alt: A hand holding pink blossoms with sunlight behind the trees
+  width: 4284
+  height: 5712
+  story: I was just waiting and thought I'd quickly make a bouquet before she came. Now, this "she" here doesn't refer to the one you're thinking of; it's for my gravitas.
+  location: Raleigh, North Carolina
+  date: 2025-01
+  preview: previews/pink-blossoms-800.webp
+  preview_large: previews/pink-blossoms-1600.webp
+  weight: 170
+
+- image: winter-providence.jpg
+  title: The frozen river
+  album: Places
+  alt: Low sun over a snowy urban river and a stone railing
+  width: 3213
+  height: 5712
+  location: Providence, Rhode Island
+  date: 2026-02
+  story: On a freezing morning before attending the research talks at ICERM.
+  preview: previews/winter-providence-800.webp
+  preview_large: previews/winter-providence-1600.webp
+  weight: 180
+  crop: 3/4
+  focal: 30% 70%
+
+- image: varanasi-riverfront.jpg
+  title: Life and beyond
+  album: Places
+  alt: Boats on the Ganges with historic riverfront buildings and a hazy sky
+  width: 3024
+  height: 4032
+  location: Varanasi, India
+  date: 2025-12
+  story: This is Manikarnika Ghat, where the cremation fires are believed to have burned without pause for thousands of years; see [Wikipedia](https://en.wikipedia.org/wiki/Manikarnika_Ghat). Varanasi reminds us how fleeting everything is, how unnecessary our worries and grief are which won't exist beyond us, and how tranquil it is to pause and reflect. You must pay a visit to Varanasi!
+  preview: previews/varanasi-riverfront-800.webp
+  preview_large: previews/varanasi-riverfront-1600.webp
+  weight: 190
+
+- image: curious-horse.jpg
+  title: A curious friend
+  album: Wildlife
+  alt: Horse looking between two wooden fence rails
+  width: 4003
+  height: 5338
+  location: Kentucky
+  date: 2026-03
+  story: We were at the Kentucky Horse Park, and this foal was flaunting his looks. Come on, dude, I get it.
+  preview: previews/curious-horse-800.webp
+  preview_large: previews/curious-horse-1600.webp
+  weight: 200
+
+- image: duke-chapel-blue-hour.jpg
+  title: Duke at dusk
+  album: Places
+  alt: Duke Chapel lit in golden light against a deep blue evening sky
+  width: 4032
+  height: 2268
+  location: Durham, North Carolina
+  date: 2026-07
+  preview: previews/duke-chapel-blue-hour-800.webp
+  preview_large: previews/duke-chapel-blue-hour-1600.webp
+  weight: 210
+
+- image: reclining-sculpture.jpg
+  title: The lazy liberty
+  album: Perspectives
+  alt: Green reclining sculpture beneath a tree on a lawn
+  width: 4284
+  height: 5712
+  story: We were roaming around, and I whispered to the sculpture, "Let's take a nap." It literally followed the command. Seriously. The only catch is that it was already asleep.
+  location: Arlington, Virginia
+  date: 2026-06
+  preview: previews/reclining-sculpture-800.webp
+  preview_large: previews/reclining-sculpture-1600.webp
+  weight: 220
+
+- image: niagara-river.jpg
+  title: Beneath the falls
+  album: Places
+  alt: Turquoise water and a small sightseeing boat beneath a rocky cliff
+  width: 5712
+  height: 4284
+  location: Niagara Falls
+  date: 2025-10
+  preview: previews/niagara-river-800.webp
+  preview_large: previews/niagara-river-1600.webp
+  weight: 230
+
+- image: airport-dog.jpg
+  title: The acting dog
+  album: Wildlife
+  alt: A basset hound lying among bags at an airport
+  width: 3024
+  height: 4032
+  story: I was waiting for a flight at the airport in Ontario, and this dog was the actor in an advertisement shoot. We chatted a little before I had to leave.
+  location: Southern California
+  date: 2025-06
+  preview: previews/airport-dog-800.webp
+  preview_large: previews/airport-dog-1600.webp
+  weight: 240
+
+- image: underground-rock-formations.jpg
+  title: Beneath the surface
+  album: Places
+  alt: Layered cave rock formations lit from below, with a walkway
+  location: Mammoth Cave National Park, Kentucky
+  width: 3024
+  height: 4032
+  date: 2026-03
+  story: When stepping inside a cave revealed a whole different world to explore. The intricate patterns of nature remind us how complex the hidden parts can be when the outside seems to be just a flat surface.
+  preview: previews/underground-rock-formations-800.webp
+  preview_large: previews/underground-rock-formations-1600.webp
+  weight: 250
+
+- image: dinosaur-fossil-display.jpg
+  title: A glimpse of the past
+  album: Perspectives
+  alt: Dinosaur skull fossil displayed under colored museum lighting
+  width: 4284
+  height: 5712
+  location: North Carolina Museum of Natural Sciences
+  date: 2023-12
+  preview: previews/dinosaur-fossil-display-800.webp
+  preview_large: previews/dinosaur-fossil-display-1600.webp
+  weight: 260
+
+- image: statue-of-liberty.jpg
+  title: Liberty
+  album: Places
+  alt: Statue of Liberty framed beside an American flag against blue sky
+  width: 3024
+  height: 4032
+  location: New York City, New York
+  date: 2024-05
+  preview: previews/statue-of-liberty-800.webp
+  preview_large: previews/statue-of-liberty-1600.webp
+  weight: 270
+
+- image: holiday-light-pattern.mp4
+  title: Auspicious light
+  album: Perspectives
+  alt: Moving radial pattern of festive lights against the night sky
+  width: 1920
+  height: 1080
+  location: North Carolina
+  date: 2023-12
+  poster: previews/holiday-light-pattern-poster.jpg
+  weight: 280
+  preview: previews/holiday-light-pattern-motion.mp4
+
+- image: greenhouse-at-twilight.jpg
+  title: The backyard greenhouse
+  album: Places
+  alt: A glowing greenhouse framed by leaves beneath a blue sky and moon
+  width: 3024
+  height: 4032
+  location: Raleigh, North Carolina
+  story: It's a greenhouse at NC State that I can see just past my backyard.
+  date: 2024-06
+  preview: previews/greenhouse-at-twilight-800.webp
+  preview_large: previews/greenhouse-at-twilight-1600.webp
+  weight: 290
+
+- image: cicada.jpg
+  title: The cicada
+  album: Wildlife
+  alt: A cicada
+  story: I found it lying on the floor and asked it to smile. It did well.
+  width: 1886
+  height: 3352
+  location: Raleigh, North Carolina
+  date: 2024-07
+  weight: 300
+
+- image: houston-equestrian-statue.jpg
+  title: The brave Sam
+  album: Places
+  alt: Silhouette of an equestrian statue pointing toward a cloudy sky
+  width: 3024
+  height: 4032
+  location: Houston, Texas
+  date: 2025-08
+  story: Some delighted pigeons got me to spend a while at the Sam Houston Monument. Little did I know that the rain would join us too. You can guess what happened next.
+  preview: previews/houston-equestrian-statue-800.webp
+  preview_large: previews/houston-equestrian-statue-1600.webp
+  weight: 310
+
+- image: moon-through-branches.jpg
+  title: A dark-bright night
+  album: Perspectives
+  alt: Moonlight behind bare tree branches
+  width: 2881
+  height: 4032
+  story: Think of a horror movie. It was one of those spooky moments. Can you hear those sounds? Okay, okay, not exactly. I was just outside, looking up. Don't fear — all is well, all is well.
+  location: Raleigh, North Carolina
+  date: 2023-12
+  preview: previews/moon-through-branches-800.webp
+  preview_large: previews/moon-through-branches-1600.webp
+  weight: 320
+
+- image: sunlit-water-motion.mp4
+  title: Reflections
+  album: Places
+  alt: Video of sunlight reflecting from water beside a tree-lined shore
+  width: 1080
+  height: 1920
+  location: Lake Raleigh, North Carolina
+  date: 2026-03
+  poster: previews/sunlit-water-motion-poster.jpg
+  weight: 330
+
+- image: cat.jpg
+  title: The meow meow
+  album: Wildlife
+  alt: A cat on the terrace
+  story: While playing with my cousin's cat.
+  width: 1886
+  height: 3352
+  location: Uttarakhand, India
+  date: 2025-12
+  weight: 340
+
+- image: beverly-hills-street-sculpture.jpg
+  title: Unexpected encounter
+  album: Places
+  alt: A sculpture of a seated figure in a shopping street at dusk
+  width: 3939
+  height: 5710
+  location: Beverly Hills, California
+  date: 2025-06
+  preview: previews/beverly-hills-street-sculpture-800.webp
+  preview_large: previews/beverly-hills-street-sculpture-1600.webp
+  weight: 350
+
+- image: robot.jpg
+  title: The little robot
+  album: Perspectives
+  alt: Small humanoid robot on a display table
+  width: 1886
+  height: 3352
+  location: Virginia Tech
+  date: 2026-05
+  weight: 360
+
+- image: river-evening.jpg
+  title: The evening current
+  album: Places
+  alt: A small silhouette on rippling water beneath a golden horizon
+  width: 3024
+  height: 4032
+  location: Rochester, New York
+  date: 2025-10
+  preview: previews/river-evening-800.webp
+  preview_large: previews/river-evening-1600.webp
+  weight: 370
+
+- image: nc-state-bell-tower.jpg
+  title: A campus night
+  album: Places
+  alt: A crowd gathered near the illuminated NC State Memorial Belltower at night
+  width: 2268
+  height: 4032
+  story: It was the night of the 'Packapalooza' event on campus, and everyone was dancing.
+  location: Raleigh, North Carolina
+  crop: "3 / 4"
+  focal: "65% 40%"
+  date: 2026-08
+  preview: previews/nc-state-bell-tower-800.webp
+  preview_large: previews/nc-state-bell-tower-1600.webp
+  weight: 380
+
+- image: laboratory-apparatus.jpg
+  title: First quantum encounter
+  album: Perspectives
+  alt: Laboratory apparatus with wiring and technical components
+  width: 3213
+  height: 5712
+  location: Duke Quantum Center
+  date: 2026-07
+  preview: previews/laboratory-apparatus-800.webp
+  preview_large: previews/laboratory-apparatus-1600.webp
+  weight: 390
+  crop: "4 / 5"
+  focal: "35% 65%"
+
+- image: outer-banks-pier.jpg
+  title: A dreamy evening
+  album: Places
+  alt: The Outer Banks of North Carolina
+  story: My friend passed his preliminary exam, so we went to the Outer Banks to give him some fresh air after all that hard work indoors.
+  location: Outer Banks, North Carolina
+  date: 2026-07
+  weight: 400

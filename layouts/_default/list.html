@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{/* Order child pages by weight. show_heading displays a top-level heading. */}}
+<section class="max-w-5xl mx-auto px-6 py-5">
+  <h1 class="{{ if and .Parent .Parent.IsHome (ne .Params.show_in_menu false) (ne .Params.show_heading true) }}primary-page-heading {{ end }}text-4xl font-bold mb-6">{{ .Title }}</h1>
+  <div class="prose max-w-none">{{ .Content }}
+  </div>
+  {{ with .Pages }}
+    <ul class="list-disc pl-6 mt-6">{{ range .ByWeight }}
+        <li><a class="text-indigo-600 hover:underline" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </li>
+      {{ end }}
+    </ul>
+  {{ end }}
+</section>
+{{ end }}

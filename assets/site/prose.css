@@ -1,0 +1,70 @@
+/* Shared typesetting and mathematics. */
+.math-environment {
+  border-left: 2px solid #818cf8;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+}
+.math-proof {
+  margin: 1rem 0;
+}
+.proof-end {
+  float: right;
+}
+.content mjx-container[display='true'],
+.prose mjx-container[display='true'] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+#site-main mjx-container[jax='SVG']:not([display='true']) {
+  display: inline-block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left;
+  max-width: none;
+  white-space: nowrap;
+  line-height: 0;
+  vertical-align: baseline;
+}
+#site-main mjx-container[jax='SVG']:not([display='true']) > svg {
+  display: inline-block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+  overflow: visible;
+}
+#site-main mjx-container[jax='SVG'][display='true'] {
+  display: block !important;
+  text-align: center;
+  margin: 1em 0 !important;
+  padding: 0.1em 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+#site-main mjx-container[jax='SVG'][display='true'] > svg {
+  display: inline-block !important;
+  margin: 0 auto !important;
+  max-width: none !important;
+}
+#site-main .philosophy-note {
+  border: 0;
+  border-left: 3px solid #818cf8;
+  border-radius: 0 8px 8px 0;
+  background: #eef2ff;
+  color: #374151;
+  box-shadow: none;
+  padding: 1rem 1.2rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  font-style: italic;
+}
+#site-main .philosophy-note p {
+  margin: 0;
+}
+#site-main .philosophy-note p + p {
+  margin-top: 0.55rem;
+}
+#site-main .search-math-display {
+  display: block;
+}

@@ -1,0 +1,10 @@
+{{/* weight orders links. menu_title overrides the label. show_in_menu controls visibility. */}}
+{{ $current := .page }}{{ $mobile := .mobile }}
+{{ $pages := slice }}
+{{ range site.Home.Pages }}
+  {{ if and (in (slice "page" "section") .Kind) (ne .Params.show_in_menu false) }}{{ $pages = $pages | append (dict "page" . "weight" (.Weight | default 100)) }}{{ end }}
+{{ end }}
+{{ range sort $pages "weight" }}{{ with .page }}
+  {{ $active := or (eq .RelPermalink $current.RelPermalink) (and .IsSection (eq .Section $current.Section)) }}
+  <a href="{{ or .Params.external_url .RelPermalink }}" class="{{ if $mobile }}block py-2 px-6 hover:bg-gray-100{{ else }}hover:text-indigo-600 transition font-medium{{ end }}{{ if $active }} text-indigo-600 font-semibold{{ if not $mobile }} text-xl{{ end }}{{ end }}" {{ if $active }}aria-current="page"{{ end }}>{{ or .Params.menu_title .Params.browserTitle .Title }}</a>
+{{ end }}{{ end }}

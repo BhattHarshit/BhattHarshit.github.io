@@ -1,0 +1,21 @@
+{{/* preview_rank orders the three thumbnails. */}}
+<section class="explore-preview-section">
+  <div class="explore-section-head">
+    <h2>Photography</h2><a href="{{ .RelPermalink }}">Open album <span aria-hidden="true">→</span></a>
+  </div>
+  {{ $collection := partial "explore/photography/records.html" (dict "page" . "album" "gallery") }}{{ $photoPage := . }}
+  {{ with sort $collection "previewRank" }}<a class="explore-photo-link" href="{{ $photoPage.RelPermalink }}" aria-label="Open photography album">
+    <div class="explore-photo-grid count-{{ len (first 3 .) }}">
+      {{ range first 3 . }}
+        {{ $m := partial "explore/photography/media.html" (dict "page" $photoPage "photo" .) }}
+        {{ $focal := .meta.preview_focal | default "50% 50%" }}
+        {{ if not (findRE `^[0-9]{1,3}% [0-9]{1,3}%$` $focal) }}
+          {{ $focal = "50% 50%" }}
+        {{ end }}
+        {{ if $m.video }}{{ if $m.poster }}<img src="{{ $m.poster }}" style="{{ printf "object-position: %s" $focal | safeCSS }}" alt="{{ $m.alt }}" loading="lazy">{{ else }}<video src="{{ $m.url }}" muted playsinline preload="metadata" aria-label="{{ $m.alt }}"></video>{{ end }}{{ else }}<img src="{{ $m.src }}" style="{{ printf "object-position: %s" $focal | safeCSS }}" {{ with $m.srcset }}srcset="{{ . }}" sizes="(max-width: 600px) 60vw, 650px"{{ end }} alt="{{ $m.alt }}" loading="lazy" decoding="async">{{ end }}
+      {{ end }}
+    </div>
+    <div class="explore-photo-caption"><span>{{ $photoPage.Params.caption }}</span><span aria-hidden="true">↗</span>
+    </div></a>{{ else }}<a class="explore-photo-empty" href="{{ $photoPage.RelPermalink }}">Open the photographic journal →</a>{{ end }}
+  {{ if not $collection }}<p class="sample-note">Sample photographs · Credits in the album</p>{{ end }}
+</section>

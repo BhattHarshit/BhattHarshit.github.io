@@ -1,0 +1,30 @@
+{{/* Match the author to the site title for reflections. Other quotes require a source. */}}
+{{- $owner := lower (trim site.Title " \t\r\n") -}}
+{{- $entries := .Resources.Get "quotes.yaml" | transform.Unmarshal | default (slice) -}}
+
+{{- range (.Resources.Get "books.yaml" | transform.Unmarshal) -}}
+  {{- $book := . -}}
+  {{- range $i, $q := .quotes -}}
+    {{- $entries = $entries | append (dict
+      "id" (printf "book-quote-%s-%d" $book.id $i)
+      "author" $book.author "text" $q.text "work" $q.reference
+      "source" $q.url "context" $q.context "story" $q.story
+      "weight" ($q.weight | default 1000)) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $records := slice -}}
+{{- range $i, $q := $entries -}}
+  {{- $author := trim ($q.author | default "") " \t\r\n" -}}
+  {{- $source := trim ($q.source | default "") " \t\r\n" -}}
+  {{- $mine := eq (lower $author) $owner -}}
+  {{- if and $author $q.text (or $mine $source) -}}
+    {{- $work := $q.work | default "" -}}
+    {{- $id := $q.id | default (printf "quote-%s" (sha1 (printf "%s|%s" $author $q.text))) -}}
+    {{- $records = $records | append (dict
+      "id" $id "author" $author "text" $q.text "work" $work "source" $source
+      "context" $q.context "story" $q.story "original" $mine
+      "featured" ($q.featured | default false) "weight" ($q.weight | default (add $i 1))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (sort $records "weight" "asc") -}}

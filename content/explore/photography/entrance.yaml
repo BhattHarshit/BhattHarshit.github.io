@@ -1,0 +1,172 @@
+# One step per hover, starting with the resting label. The last hover opens the finale.
+# Questions need an id and answers. Add options for easy mode.
+steps:
+  - label: "Not really"
+    hint: ""
+  - label: "Nice try!"
+    hint: "Curiosity looks good on you."
+  - label: "Too slow!"
+    hint: "The cursor is no match for me."
+  - label: "Catch me if you can."
+    hint: "Consider this a small exercise in pursuit."
+  - label: "Still trying?"
+    hint: "Still here? I respect that."
+  - label: "That’s dedication."
+    hint: "A little determination goes a long way."
+  - label: "Have you considered Yes?"
+    hint: "There is a much easier button right here."
+  - label: "This is becoming research."
+    hint: "Maybe I should write a paper about this."
+  - label: "Is this optimization?"
+    hint: "The objective function is not cooperating."
+  - label: "Resistance is futile."
+    hint: "I am beginning to reconsider."
+
+finale:
+  prelude: Alright.
+  title: You win!
+  message: As a reward, you get to see the pictures. And this time, you don’t get to say “no.” Haha!
+  action: Fair enough
+
+easy:
+  - id: equation
+    question: Find x if 2x − 2 = 12/2.
+    options: ['2', '3', '4', '6']
+    answers: ['4']
+  - id: surname
+    question: How many letters are in my last name, Bhatt?
+    options: ['4', '5', '6', '7']
+    answers: ['5']
+  - id: pi
+    question: Which number is closest to π?
+    options: ['2.71', '3.14', '1.62', '4.13']
+    answers: ['3.14']
+  - id: fibonacci
+    question: What comes next in the Fibonacci sequence, 1, 1, 2, 3, 5, …?
+    options: ['6', '7', '8', '10']
+    answers: ['8']
+  - id: triangle
+    question: How many degrees do the interior angles of a plane triangle add up to?
+    options: ['90', '180', '270', '360']
+    answers: ['180']
+  - id: square
+    question: What is the square of 7?
+    options: ['14', '42', '49', '56']
+    answers: ['49']
+  - id: half
+    question: What is half of a quarter of 80?
+    options: ['5', '10', '20', '40']
+    answers: ['10']
+  - id: clock
+    question: How many minutes are in two and a half hours?
+    options: ['120', '130', '150', '180']
+    answers: ['150']
+  - id: dice
+    question: How many faces does a standard cubic die have?
+    options: ['4', '6', '8', '12']
+    answers: ['6']
+  - id: roman
+    question: What number does the Roman numeral X represent?
+    options: ['5', '10', '50', '100']
+    answers: ['10']
+  - id: prime
+    question: Which of these numbers is prime?
+    options: ['9', '15', '17', '21']
+    answers: ['17']
+  - id: percentage
+    question: What is 25 percent of 60?
+    options: ['10', '15', '20', '25']
+    answers: ['15']
+  - id: dozen
+    question: How many items are in three dozen?
+    options: ['24', '30', '36', '48']
+    answers: ['36']
+  - id: average
+    question: What is the average of 2, 4 and 6?
+    options: ['3', '4', '5', '6']
+    answers: ['4']
+  - id: euclid
+    question: Who is associated with the mathematical work Elements?
+    options: ['Euclid', 'Darwin', 'Galileo', 'Mozart']
+    answers: ['Euclid']
+  - id: zero
+    question: What is 8 multiplied by 0?
+    options: ['0', '1', '8', '80']
+    answers: ['0']
+  - id: parity
+    question: Which of these numbers is odd?
+    options: ['12', '20', '23', '42']
+    answers: ['23']
+  - id: rectangle
+    question: A rectangle is 3 cm wide and 5 cm long. What is its area in square centimeters?
+    options: ['8', '15', '16', '25']
+    answers: ['15']
+  - id: coin
+    question: For a fair coin, what is the probability of heads on one toss?
+    options: ['0', '1/4', '1/2', '1']
+    answers: ['1/2']
+  - id: binary
+    question: How many different digits are used in binary notation?
+    options: ['1', '2', '8', '10']
+    answers: ['2']
+hard:
+  - id: zero-rank
+    question: What is the rank of a 100 × 100 zero matrix?
+    answers: ['0', 'zero']
+  - id: nullity
+    question: A 10 × 10 matrix has rank 7. What is its nullity?
+    answers: ['3']
+  - id: spectral
+    question: A real symmetric matrix has eigenvalues −2, 1 and 4. What is its spectral norm?
+    answers: ['4']
+  - id: projection
+    question: An orthogonal projection has rank 5. What is its trace?
+    answers: ['5']
+  - id: determinant
+    question: What is the determinant of a diagonal matrix with diagonal entries 2, −3 and 4?
+    answers: ['-24']
+  - id: derivative
+    question: What is the derivative of x³ at x = 2?
+    answers: ['12']
+  - id: integral
+    question: What is the integral of 2x from x = 0 to x = 3?
+    answers: ['9']
+  - id: geometric
+    question: What is the sum of the infinite geometric series 1 + 1/2 + 1/4 + …?
+    answers: ['2']
+  - id: expected
+    question: What is the expected value of a fair six-sided die numbered 1 through 6?
+    answers: ['3.5', '7/2']
+  - id: rank-one
+    question: If u and v are nonzero real vectors, what is the rank of their outer product uvᵀ?
+    answers: ['1']
+  - id: identity
+    question: What is the Frobenius norm of the 9 × 9 identity matrix?
+    answers: ['3']
+  - id: eigenvalues
+    question: What is the sum of the eigenvalues of a square matrix with trace 6, counting algebraic multiplicity?
+    answers: ['6']
+  - id: probability
+    question: What is the probability of two heads in two independent tosses of a fair coin?
+    answers: ['1/4', '0.25', '25%']
+  - id: imaginary
+    question: What is i⁴, where i is the imaginary unit?
+    answers: ['1']
+  - id: dimension
+    question: What is the dimension of the real vector space of symmetric 3 × 3 matrices?
+    answers: ['6']
+  - id: singular
+    question: What is the rank of a 3 × 3 matrix with singular values 4, 2 and 0?
+    answers: ['2']
+  - id: condition
+    question: What is the 2-norm condition number of an invertible orthogonal matrix?
+    answers: ['1']
+  - id: limit
+    question: What is the limit of sin(x)/x as x tends to zero (in radians)?
+    answers: ['1']
+  - id: history
+    question: Which mathematician wrote Disquisitiones Arithmeticae, published in 1801? A surname is enough.
+    answers: ['Gauss', 'Carl Friedrich Gauss', 'Johann Carl Friedrich Gauss']
+  - id: euler
+    question: What is the value of e^(iπ) in Euler’s identity?
+    answers: ['-1']

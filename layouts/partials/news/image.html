@@ -1,0 +1,14 @@
+{{/* A full story takes precedence over an external image link. */}}
+{{ $link := .url }}
+{{ if .read_more }}{{ $link = printf "#%s" .slug }}{{ end }}
+<div class="hb-news-media">
+  {{ if $link }}
+    <a href="{{ $link }}" class="hb-news-image-link" aria-label="{{ .title }}"
+       {{ if .read_more }}data-news-detail-link="{{ .slug }}"{{ end }}
+       {{ if hasPrefix $link "http" }}target="_blank" rel="noopener noreferrer"{{ end }}>
+  {{ else }}
+    <div class="hb-news-image-box">
+  {{ end }}
+      <img src="{{ printf "images/news/%s" .image | relURL }}" alt="{{ .title }}" class="hb-news-image">
+  {{ if $link }}</a>{{ else }}</div>{{ end }}
+</div>
