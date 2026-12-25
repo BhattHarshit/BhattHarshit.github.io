@@ -51,7 +51,9 @@ We can now sample many sibling blocks at the next level simultaneously. After ac
      alt="The residual is sampled from coarse to fine. The approximation accumulates the low-rank off-diagonal blocks, followed by the dense diagonal leaves."
      style="display: block; width: 75%; max-width: none; height: auto; margin: 1rem auto;">
 
+
 A difficulty is that the errors from earlier levels enter the samples at later levels. For $0<\varepsilon<1/3$, Theorem 3.10 of [our paper](https://arxiv.org/abs/2611.40382) gives the global error bound
+
 \[
 \|H-\widetilde H\|_{\mathrm F}
 \leq C\varepsilon\|H\|_{\mathrm F}
